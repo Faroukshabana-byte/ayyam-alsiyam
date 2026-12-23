@@ -31,7 +31,7 @@ button,.btn{cursor:pointer}button:disabled{opacity:.4;cursor:default}
 #tabs{position:fixed;inset:auto 0 0;z-index:9;background:var(--sea);color:#dcece7;border-top:1px solid #2f6467;padding:7px max(2vw,6px) calc(7px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:4px}
 #tabs a{flex:1;max-width:190px;min-height:50px;display:grid;place-items:center;border-radius:10px;color:inherit;text-decoration:none;font-weight:500;font-size:clamp(13px,3.8vw,15px)}
 #tabs a[aria-current=page]{background:var(--moon);color:#0c2b2d;font-weight:700}
-main[hidden]{display:none}main{min-height:calc(100vh - 210px)}
+#tabs a{align-content:center;gap:3px;min-height:54px}#tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}main[hidden]{display:none}main{min-height:calc(100vh - 210px)}
 blockquote{font:22px/1.95 Amiri,"Times New Roman",serif;margin:6px 0 0;max-width:62ch}cite{font:14px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--soft);display:block}cite+blockquote{margin-top:14px}
 i.d{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ram);flex:none}
 h3,h4,summary{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}h3{font-weight:700;line-height:1.45}i.big{background:var(--gold)}i.white{background:#fff1c4;box-shadow:inset 0 0 0 1.5px light-dark(#b99a4c,#fff1c4)}i.week{background:var(--teal)}i.no{background:none;border:2px solid light-dark(#c23b3b,#ff9d9d)}i.fard{background:var(--ram);border-radius:3px}
@@ -42,31 +42,31 @@ cite a,.acc a{color:inherit;text-underline-offset:4px}cite a{display:inline-bloc
 .log[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#032a28;font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 body{padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sea);z-index:9}
-#inst{background:var(--moon);color:#0c2b2d;padding:14px max(5vw,16px);display:grid;gap:8px}#inst[hidden]{display:none}#inst button{border-color:#0c2b2d;justify-self:start}
+#inst{background:var(--moon);color:#0c2b2d;border-radius:14px;padding:12px 16px 14px;margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:15px}#inst span{grid-column:1/-1}#inst #ix{border:0;color:inherit;min-width:44px;font-size:15px;justify-self:end}#inst[hidden]{display:none}#inst button{border-color:#0c2b2d;justify-self:start}
 </style></head><body>
-<nav id="tabs" aria-label="أقسام التطبيق"><a href="#home">الرئيسية</a><a href="#calendar">التقويم</a><a href="#virtues">الفضائل</a><a href="#reminders">التذكير</a><a href="#sources">المصادر</a></nav>
+<nav id="tabs" aria-label="أقسام التطبيق"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A8 8 0 1 1 10 4.6a6.5 6.5 0 0 0 9 9.9z"/></svg>اليوم</a><a href="#calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/></svg>التقويم</a><a href="#virtues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 4.8v13.4c3-.3 6 .2 8 1.7 2-1.500 5-2 8-1.700V4.800c-3-.3-6 .2-8 1.700zM12 6.500V20"/></svg>الفضائل</a><a href="#reminders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 1.500h-15zM10 21h4"/></svg>التذكير</a></nav>
 
 <main id="v-home">
-<div id="inst" hidden><b>ثبّت التطبيق على هاتفك مجانًا</b><span id="it"></span><button id="ib" hidden>تثبيت التطبيق</button></div>
 <style>
-.top{display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,17vw,150px);gap:4px 20px;align-items:center}.hd{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}#fz2{font-size:14px;min-height:44px;padding:4px 14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,17vw,150px);gap:4px 20px;align-items:center}.hd{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}#fz2{font-size:19px;font-weight:700;min-width:46px;min-height:44px;padding:0 10px}#fz2 small{font-size:13px;font-weight:500}
 .top h1{font-size:24px;color:var(--moon)}
 #day{font:700 clamp(34px,6vw,50px)/1.15 "Reem Kufi",Tahoma,sans-serif;margin:0}
 #moon{width:100%;max-width:270px;margin:auto;display:block}
 #say{font-size:17px;margin-top:4px;font-weight:500}#say:empty{display:none}
 .duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px 56px;align-items:start}
 #now h2{margin-bottom:2px}#now .big{font-size:19px;font-weight:500;margin-top:14px}
-#mine{background:var(--field);border-radius:14px;padding:18px 20px;margin-bottom:26px}#mine b{font:700 38px/1.2 "Reem Kufi",Tahoma,sans-serif;display:block}
-#qada{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:26px}#qada .acts{align-items:end}#qada label{font-size:14px}#qn{display:block;width:8.5em;font-size:16px;background:var(--bg)}
-#dua{border-top:1px solid var(--line);margin-top:30px;padding-top:24px}#mine small{display:block;font-size:14px;margin-top:8px}
+#mine b{font:700 38px/1.2 "Reem Kufi",Tahoma,sans-serif;display:block}
+#qada .acts{align-items:end}#qada label{font-size:14px}#qn{display:block;width:8.5em;font-size:16px;background:var(--bg)}
+.more details{border-top:1px solid var(--line)}.more details:last-child{border-bottom:1px solid var(--line)}.more summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;font-weight:700;font-size:17px}.more summary::-webkit-details-marker{display:none}.more summary em{font:500 14px "IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--soft);margin-inline-start:auto}.more summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline:0 6px;flex:none}.more summary em:empty{display:none}.more summary em:empty~*{}.more summary:has(em:empty)::after{margin-inline-start:auto}.more details[open]>summary::after{transform:rotate(-135deg)}.more details>div{padding-bottom:20px}#now details{margin-top:14px}#now .more .acts{margin-top:12px}#mine small{display:block;font-size:14px;margin-top:8px}
 #next button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:11px 2px;text-align:start;line-height:1.5}
 #next b{font-size:17px}#next small{font-size:14px;color:var(--soft);grid-column:2}#next em{font-style:normal;font-size:14px}
-#soon{margin-bottom:26px}#mine details{margin-top:8px}.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 10px;align-items:center;font-size:14px;margin:4px 0 14px}.bars i{height:12px;background:var(--teal);border-radius:3px}.bars em{font-style:normal}#qada a{color:inherit}#dua cite{margin-top:2px}
-@media(max-width:760px){.duo{display:flex;flex-direction:column;align-items:stretch;gap:0}.duo>div{display:contents}#now{margin-bottom:32px}#qada{margin-bottom:0}#dua{order:5}}
+#soon{margin-bottom:26px}#mine .bars{margin-top:16px}#day small{font-size:.5em;font-weight:600;color:#cfe3de;white-space:nowrap}.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 10px;align-items:center;font-size:14px;margin:4px 0 14px}.bars i{height:12px;background:var(--teal);border-radius:3px}.bars em{font-style:normal}#qada a{color:inherit}#dua cite{margin-top:2px}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr);gap:30px}}
 </style>
 <header class="band sea" style="padding-block:clamp(12px,2vw,24px) clamp(18px,2.4vw,28px)"><div class="in top"><div class="hd"><h1>أيام الصيام</h1><button id="fz2"></button></div><div><div id="day"></div><div id="greg" class="soft"></div><p id="say"></p></div>
 <svg id="moon" viewBox="0 0 200 200" role="img" aria-label="هيئة القمر اليوم"></svg></div></header>
-<section class="band"><div class="in duo"><div><div id="now"></div><div id="dua"></div></div><div><div id="soon"><h3 style="margin-bottom:10px">الصيام القادم</h3><div id="next"></div></div><div id="mine"></div><div id="qada"><h3>قضاء رمضان</h3><p class="soft" id="qs"></p><div class="acts" style="margin-top:12px"><label>الأيام الباقية عليك<input type="number" id="qn" inputmode="numeric" min="0" max="999" value="0"></label><button id="qd">قضيتُ يومًا</button></div></div></div></div></section>
+<section class="band"><div class="in duo"><div><div id="now"></div><div id="inst" hidden><b>ثبّت التطبيق على هاتفك</b><button id="ix">إخفاء</button><span id="it"></span><button id="ib" hidden>تثبيت التطبيق</button></div></div><div><div id="soon"><h3 style="margin-bottom:10px">الصيام القادم</h3><div id="next"></div></div>
+<div class="more"><details><summary>دعاء الإفطار<em></em></summary><div id="dua"></div></details><details id="mb"><summary>سجل صيامي<em id="ms"></em></summary><div id="mine"></div></details><details id="qb"><summary>قضاء رمضان<em id="qe"></em></summary><div id="qada"><p class="soft" id="qs"></p><div class="acts" style="margin-top:12px"><label>الأيام الباقية عليك<input type="number" id="qn" inputmode="numeric" min="0" max="999" value="0"></label><button id="qd">قضيتُ يومًا</button></div></div></details></div></div></div></section>
 </main>
 
 <main id="v-calendar" hidden>
@@ -98,12 +98,12 @@ summary{cursor:pointer;min-height:44px;padding-block:9px}
 </style>
 <section class="band" id="month"><div class="in">
 <div class="bar"><h2 id="mt"></h2><div class="nav"><button id="mp">السابق</button><button id="mt0">اليوم</button><button id="mn">التالي</button></div></div>
-<div class="mon"><div><div id="cal"></div><div class="key" id="key"></div>
-<details class="fix soft"><summary>هل تختلف بداية الشهر في بلدك؟</summary>عدِّلها بعد إعلان الرؤية الرسمي.<div><button id="fm">بدأ قبله بيوم</button><button id="fp">بدأ بعده بيوم</button><button id="fz">إلغاء التعديل</button></div><span id="fs"></span></details></div>
+<div class="mon"><div><div id="cal"></div><div class="key" id="key"></div></div>
 <div id="info" aria-live="polite"></div></div>
 </div></section>
 <section class="band sea" style="padding-block:18px"><div class="in"><details id="yr"><summary>عرض السنة كاملة</summary>
-<div class="bar" style="margin-top:8px"><p class="soft">كل صفٍّ شهر، وكل نقطةٍ يوم. اضغط الشهر لعرض أيامه.</p><div class="nav"><button id="yp">السنة السابقة</button><strong id="yl"></strong><button id="yn">السنة التالية</button></div></div><div id="map"></div></details></div></section>
+<div class="bar" style="margin-top:8px"><p class="soft">كل صفٍّ شهر، وكل نقطةٍ يوم. اضغط الشهر لعرض أيامه.</p><div class="nav"><button id="yp">السنة السابقة</button><strong id="yl"></strong><button id="yn">السنة التالية</button></div></div><div id="map"></div></details>
+<details class="fix soft"><summary>هل تختلف بداية الشهر في بلدك؟</summary>عدِّلها بعد إعلان الرؤية الرسمي.<div><button id="fm">بدأ قبله بيوم</button><button id="fp">بدأ بعده بيوم</button><button id="fz">إلغاء التعديل</button></div><span id="fs"></span></details></div></section>
 </main>
 
 <main id="v-virtues" hidden>
@@ -114,11 +114,11 @@ summary{cursor:pointer;min-height:44px;padding-block:9px}
 .acc summary h3{font-size:21px}.acc summary span{grid-column:2;color:var(--soft);font-size:15px}
 .acc .body{padding:0 24px 24px;display:grid;gap:16px}.acc h4{margin:0 0 2px;font-size:16px}
 .acc ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}.src h4{color:var(--ink)}.plain summary{grid-template-columns:minmax(0,1fr) auto}.plain summary::after{grid-column:2}.plain summary h3{font-size:19px}.plain .body{padding-inline:0;gap:8px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;margin-top:48px}.two h2{margin-bottom:14px}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.acc .body{padding-inline:0}}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--field);border-radius:12px;padding:4px;margin:16px 0 18px;max-width:560px}.seg button{border:0;background:none;padding:6px 4px;font-size:15px;min-height:46px}.seg button[aria-pressed=true]{background:var(--moon);color:#0c2b2d;box-shadow:0 0 0 1px light-dark(#b99a4c,transparent);font-weight:700}
+@media(max-width:760px){.acc .body{padding-inline:0}}
 </style>
-<section class="band acc"><div class="in"><h2>فضائل أيام الصيام</h2><p class="soft" style="margin:6px 0 20px">اضغط على اليوم لقراءة الحديث وقول الفقهاء، والمصدر مذكور تحت كل نص ويُفتح بالضغط عليه.</p><div id="why"></div>
-<div class="two"><div><h2>أيام لا تُصام</h2><div class="plain" id="ban"></div></div><div><h2>أحكام يُسأل عنها</h2><div class="plain" id="ask"></div></div></div><p style="margin-top:36px"><a href="#sources">جميع المراجع والمصادر</a></p></div></section>
+<section class="band acc"><div class="in"><h2>الفضائل والأحكام</h2><div class="seg" id="seg" role="group" aria-label="أقسام الفضائل والأحكام"><button data-s="why" aria-pressed="true">أيام الصيام</button><button data-s="ban" aria-pressed="false">أيام لا تُصام</button><button data-s="ask" aria-pressed="false">أسئلة</button></div><p class="soft" style="margin:0 0 14px">اضغط على العنوان لقراءة النص ومصدره.</p><div id="why"></div><div class="plain" id="ban" hidden></div><div class="plain" id="ask" hidden></div>
+<p style="margin-top:26px"><a class="btn" href="#sources">جميع المراجع والمصادر</a></p></div></section>
 </main>
 
 <main id="v-reminders" hidden>
@@ -133,10 +133,10 @@ summary{cursor:pointer;min-height:44px;padding-block:9px}
 @media(max-width:760px){.rem ol{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band rem"><div class="in"><h2>التذكير بالصيام</h2><p class="soft">يصلك التنبيه في الليلة السابقة لكل يوم صيام، من تقويم هاتفك، ولو كان التطبيق مغلقًا.</p>
-<form id="rf"><ol><li><h3>اختر الأيام والوقت</h3><div class="pair" style="grid-template-columns:minmax(0,1fr)"><label>الأيام<select id="cs"><option value="all">كل أيام الصيام</option><option value="main">من غير الاثنين والخميس</option></select></label><label>وقت التذكير<select id="ch"><option value="18">٦ مساءً</option><option value="19">٧ مساءً</option><option value="20" selected>٨ مساءً</option><option value="21">٩ مساءً</option><option value="22">١٠ مساءً</option></select></label></div>
-<a class="btn go" id="cb" style="width:100%;min-height:52px;justify-content:center;font-size:18px">إضافة التذكيرات إلى التقويم</a></li>
-<li><h3>كيف تعمل؟</h3><p>على آيفون: اضغط الزر ثم «اشتراك». وإذا ظهر خيار إزالة التنبيهات فاتركه متوقفًا، وإلا فلن يصلك تذكير.</p><p style="margin-top:8px">على أندرويد: <a id="cf" style="color:inherit" download>نزّل ملف التذكيرات</a> وافتحه بتطبيق التقويم.</p><p class="soft" style="margin-top:8px">التذكيرات محسوبة حتى نهاية سنة ٢٠٣١. ولتغيير الوقت أو الأيام، احذف التقويم القديم من إعدادات التقويم ثم أضف الجديد.</p></li>
-<li class="alt"><h3 style="margin:0">تذكير أسبوعي دائم</h3><p>تذكير بالاثنين والخميس بضغطة واحدة ومن غير ملف، ويتكرر كل أسبوع في تقويم Google. ولا يستثني رمضان والعيدين.</p><a class="btn" id="wk" target="_blank" rel="noopener">أضِفه إلى تقويم Google</a></li></ol></form></div></section>
+<form id="rf"><ol><li><div class="pair" style="grid-template-columns:minmax(0,1fr)"><label>الأيام<select id="cd"><option value="all">كل أيام الصيام</option><option value="main">من غير الاثنين والخميس</option></select></label><label>وقت التذكير<select id="ch"><option value="18">٦ مساءً</option><option value="19">٧ مساءً</option><option value="20" selected>٨ مساءً</option><option value="21">٩ مساءً</option><option value="22">١٠ مساءً</option></select></label></div>
+<a class="btn go" id="cb" style="width:100%;min-height:54px;justify-content:center;font-size:18px">إضافة التذكيرات إلى التقويم</a>
+<p id="h1" style="margin-top:14px">ثم اضغط «اشتراك» (Subscribe). وإذا ظهر خيار «إزالة التنبيهات» (Remove Alarms) فاتركه متوقفًا، وإلا فلن يصلك تذكير.</p><p id="h2" style="margin-top:14px">افتح الملف بعد تنزيله بتطبيق التقويم، ثم وافق على إضافة المواعيد.</p></li>
+<li class="more"><details><summary>كيف أغيّر الوقت أو الأيام؟<em></em></summary><div><p>احذف تقويم «أيام الصيام» من إعدادات التقويم في هاتفك، ثم أضفه من هنا بعد التغيير.</p></div></details><details><summary>إلى متى تستمر التذكيرات؟<em></em></summary><div><p>المواعيد محسوبة حتى نهاية سنة ٢٠٣١.</p></div></details></li></ol></form></div></section>
 </main>
 
 <main id="v-sources" hidden>
@@ -145,10 +145,10 @@ summary{cursor:pointer;min-height:44px;padding-block:9px}
 #refs ol{list-style:none;margin:14px 0 0;padding:0}#refs li{border-top:1px solid var(--line);padding-block:12px}#refs li a{color:inherit;text-underline-offset:4px;font-weight:500}#refs li p{font:19px/1.8 Amiri,"Times New Roman",serif}#refs small{display:block;font-size:14px;color:var(--soft)}
 @media(max-width:760px){#refs{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band"><div class="in"><h2>المراجع والمصادر</h2><p style="margin-top:6px">كل حديث وكل حكم في التطبيق مأخوذ من المراجع الآتية. اضغط على المرجع لفتح نصه.</p><div class="acts"><button id="cp">نسخ قائمة المصادر</button><span id="cs" role="status" style="align-self:center"></span></div><div id="refs"></div></div></section>
+<section class="band"><div class="in"><p style="margin-bottom:14px"><a class="btn" href="#virtues">رجوع إلى الفضائل</a></p><h2>المراجع والمصادر</h2><p style="margin-top:6px">كل حديث وكل حكم في التطبيق مأخوذ من المراجع الآتية. اضغط على المرجع لفتح نصه.</p><div class="acts"><button id="cp">نسخ قائمة المصادر</button><span id="cs" role="status" style="align-self:center"></span></div><div id="refs"></div><h3 style="margin:44px 0 8px">عن التطبيق</h3><p class="soft" style="max-width:70ch">المواعيد محسوبة بتقويم أم القرى حتى سنة ١٥٠٠ هـ، وقد تختلف يومًا بحسب رؤية الهلال، والمعتمد هو الإعلان الرسمي في بلدك. التطبيق مستقل، ولا يصدر عن الأزهر الشريف ولا عن دار الإفتاء، وكل حكم فيه منسوب إلى مصدره برابط مباشر. وإن كنت مريضًا أو حاملًا أو مرضعًا فاستشر طبيبك قبل الصيام، وهذا تنبيه صحي لا حكم شرعي.</p></div></section>
 </main>
 
-<footer class="band sea" style="padding-block:24px calc(96px + env(safe-area-inset-bottom,0px))"><div class="in soft">المواعيد محسوبة بتقويم أم القرى حتى سنة ١٥٠٠ هـ، وقد تختلف يومًا بحسب رؤية الهلال، والمعتمد هو الإعلان الرسمي في بلدك. التطبيق مستقل، ولا يصدر عن الأزهر الشريف ولا عن دار الإفتاء، وكل حكم فيه منسوب إلى مصدره برابط مباشر. وإن كنت مريضًا أو حاملًا أو مرضعًا فاستشر طبيبك قبل الصيام، وهذا تنبيه صحي لا حكم شرعي.</div></footer>
+<footer class="band sea" style="padding-block:24px calc(96px + env(safe-area-inset-bottom,0px))"><div class="in soft">المواعيد بتقويم أم القرى، والمعتمد إعلان الرؤية في بلدك. والمريض والحامل والمرضع يستشيرون الطبيب قبل الصيام. <a href="#sources" style="color:inherit">عن التطبيق ومصادره</a></div></footer>
 
 <script>
 {
@@ -247,27 +247,27 @@ const moon=d=>{const a=2*Math.PI*Math.min(d-.3,29.5)/29.53,c=Math.cos(a),r=84,wa
 const pad=x=>String(x).padStart(2,'0'),ymd=n=>new Date(n*D).toISOString().slice(0,10).replace(/-/g,'');
 const plus=t=>{const[a,b]=t.split(':').map(Number),z=Math.min(a*60+b+15,1439);return pad(Math.floor(z/60))+pad(z%60)+'00'};
 const gcal=(text,n,x='')=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(text)}&dates=${ymd(n)}T${S.time.replace(':','')}00/${ymd(n)}T${plus(S.time)}${x}`;
-const remind=n=>`<a class="btn" target="_blank" rel="noopener" href="${gcal('غدًا صيام: '+names(n),n-1)}">ذكِّرني في تقويم Google</a>`;
+const remind=n=>`<a class="btn" href="#reminders">ضبط التذكير</a>`;
 
-const qada=()=>{let k=at(today).k+(at(today).m==9?1:0);while(k%12!=8)k++;const left=start(k)-today;if(document.activeElement!=$('qn'))$('qn').value=Q.n;$('qd').disabled=!Q.n;
+const qada=()=>{let k=at(today).k+(at(today).m==9?1:0);while(k%12!=8)k++;const left=start(k)-today;if(document.activeElement!=$('qn'))$('qn').value=Q.n;$('qd').disabled=!Q.n;$('qe').textContent=Q.n?`بقي ${days(Q.n)}`:'';
  $('qs').innerHTML=Q.n?`يبدأ رمضان القادم بعد ${days(left)} بحسب التقويم. والأفضل المبادرة بالقضاء قبله. (${link(R.sixQ[2],'المصدر')})`:Q.t?'لم يبقَ عليك قضاء. تقبّل الله منك.':'اكتب عدد الأيام التي أفطرتها، ثم أنقصها كلما قضيت يومًا.'};
 const setQ=n=>{Q={n:Math.max(0,Math.min(999,Math.round(+n)||0)),t:Math.max(Date.now(),Q.t+1)};try{localStorage.setItem('siyam-qada',JSON.stringify(Q))}catch(e){}qada();pushQ()};
-const home=()=>{const h=at(today),s=status(h.m,h.d),r=all(today,h);$('day').textContent=hij(h);$('greg').textContent=`${W[wd(today)]}، ${A(h.y)} هـ، الموافق ${G(today)}`;moon(h.d);
+const home=()=>{const h=at(today),s=status(h.m,h.d),r=all(today,h);$('day').innerHTML=`${hij(h)} <small>${A(h.y)} هـ</small>`;$('greg').textContent=`${W[wd(today)]} ${G(today)}`;moon(h.d);
  $('say').textContent=s=='fard'?'صيام اليوم فرض. تقبّل الله منك.':s?'لا يُصام هذا اليوم، فهو من أيام العيد والتشريق.':r.length?'':'ليس لهذا اليوم صيام مخصوص.';
- const N4=[];for(let n=today+1;N4.length<4&&n<today+400;n++)if(all(n).length)N4.push(n);
- const sn=[];for(let n=N4[3]+1;!sn.length&&n<today+400;n++)if(all(n).some(t=>['arafa','ten','ashura','six'].includes(t)))sn.push(n);
+ const N4=[];for(let n=today+1;N4.length<2&&n<today+400;n++)if(all(n).length)N4.push(n);
+ const sn=[];for(let n=N4[1]+1;!sn.length&&n<today+400;n++)if(all(n).some(t=>['arafa','ten','ashura','six'].includes(t)))sn.push(n);
  $('next').innerHTML=[...N4,...sn].map(n=>{const x=at(n);return`<button data-n="${n}"><i class="d ${cls(n,x)}"></i><b>${names(n)}</b><em>${away(n-today)}</em><small>${W[wd(n)]} ${hij(x)}، ${G(n,{day:'numeric',month:'long'})}</small></button>`}).join('');
  const f=!s&&r.length?today:N4[0],fh=at(f),t=all(f,fh)[0],c=T[t];
- $('now').innerHTML=`<p class="soft">${f==today?'صيام اليوم':'أقرب صيام: '+away(f-today)}</p><h2>${names(f)}</h2><p class="big" style="background:none">${c.f}</p>${quote(c.h.slice(0,1))}<div class="acts">${f==today?logBtn(f):remind(f)}${share(f)}<button data-n="${f}">التفاصيل</button></div>`;
+ const o1=$('now').querySelector('details')?.open;$('now').innerHTML=`<p class="soft">${f==today?'صيام اليوم':'أقرب صيام: '+away(f-today)}</p><h2>${names(f)}</h2><p class="big" style="background:none">${c.f}</p><div class="acts">${f==today?logBtn(f):remind(f)}</div><div class="more"><details${o1?' open':''}><summary>الحديث والمصدر<em></em></summary><div>${quote(c.h.slice(0,1))}<div class="acts">${share(f)}</div></div></details></div>`;
  const m0=start(h.k),mc=Object.keys(L).filter(n=>fast(n)&&+n>=m0&&+n<m0+len(h.k)).length,y0=start(h.y*12),yc=Object.keys(L).filter(n=>fast(n)&&+n>=y0&&+n<start(h.y*12+12)).length;
  const ct={};for(const n in L)if(fast(n)&&+n>=y0&&+n<start(h.y*12+12)){const t=all(+n)[0]||'x';ct[t]=(ct[t]||0)+1}const by=`<small>${[...K,'x'].filter(t=>ct[t]).map(t=>`${t=='x'?'أيام أخرى':T[t].n}: ${A(ct[t])}`).join('، ')}</small>`;
- $('dua').innerHTML=`<h3>دعاء الإفطار</h3>${quote(DUA)}<cite>${R.zDua[0]}: ${link(R.zDua[2],R.zDua[1])}</cite>`;qada();
- const lg=Object.keys(L).filter(fast).map(Number),mx=Math.max(1,...M.map((x,i)=>lg.filter(n=>n>=start(h.y*12+i)&&n<start(h.y*12+i+1)).length)),op=$('mine').querySelector('details')?.open;
- $('mine').innerHTML=mc||yc?`<span>صيامك في ${MG[h.m-1]}</span><b>${mc?days(mc):'لم يُسجَّل بعد'}</b><span class="soft">وفي سنة ${A(h.y)} هـ: ${days(yc)}. تقبّل الله منك.</span>${by}<details><summary>إحصاء السنة وتصدير السجل</summary><div class="bars">${M.map((x,i)=>{if(i==8)return'';const a=start(h.y*12+i),c=lg.filter(n=>n>=a&&n<start(h.y*12+i+1)).length;return`<span>${x}</span><i style="width:${c/mx*100}%"></i><em>${A(c)}</em>`}).join('')}</div><button data-csv ${dl?'':'disabled'}>تصدير السجل كاملًا</button><p id="ce" class="soft" role="status"></p></details>`:`<h3>سجل صيامك</h3><p class="soft">سجِّل كل يوم تصومه، ليظهر لك هنا ما صمته في الشهر والسنة.</p>`;if(op&&$('mine').querySelector('details'))$('mine').querySelector('details').open=true};
+ $('dua').innerHTML=`${quote(DUA)}<cite>${R.zDua[0]}: ${link(R.zDua[2],R.zDua[1])}</cite>`;qada();
+ const lg=Object.keys(L).filter(fast).map(Number),mx=Math.max(1,...M.map((x,i)=>lg.filter(n=>n>=start(h.y*12+i)&&n<start(h.y*12+i+1)).length));$('ms').textContent=mc?`${days(mc)} في ${MG[h.m-1]}`:yc?`${days(yc)} هذه السنة`:'';
+ $('mine').innerHTML=mc||yc?`<span>صيامك في ${MG[h.m-1]}</span><b>${mc?days(mc):'لم يُسجَّل بعد'}</b><span class="soft">وفي سنة ${A(h.y)} هـ: ${days(yc)}. تقبّل الله منك.</span>${by}<div class="bars">${M.map((x,i)=>{if(i==8)return'';const a=start(h.y*12+i),c=lg.filter(n=>n>=a&&n<start(h.y*12+i+1)).length;return`<span>${x}</span><i style="width:${c/mx*100}%"></i><em>${A(c)}</em>`}).join('')}</div><button data-csv ${dl?'':'disabled'}>تصدير السجل كاملًا</button><p id="ce" class="soft" role="status"></p>`:`<p class="soft">اضغط «صمتُ اليوم» في كل يوم تصومه، ليظهر لك هنا ما صمته في الشهر والسنة.</p>`};
 
 const year=()=>{const y=Math.floor(vk/12);$('yl').textContent=A(y)+' هـ';$('yp').disabled=y<=1447;$('yn').disabled=y>=1500;
  $('map').innerHTML=M.map((x,i)=>{const k=y*12+i,s=start(k);let r='';for(let j=0;j<len(k);j++)r+=`<i class="d ${cls(s+j,{k,m:i+1,d:j+1})}${s+j==today?' t':''}"></i>`;return`<button data-k="${k}" aria-current="${k==vk}"><span>${x}</span><span class="r">${r}</span></button>`}).join('')};
-const types=()=>{let n=today;while(![0,3].includes(wd(n)))n++;$('wk').href=gcal('غدًا صيام الاثنين أو الخميس',n,'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY=SU,WE'))};
+const types=()=>{};
 
 const good=l=>l==29||l==30;
 const okShift=v=>{if(Math.abs(v)>1)return false;const o=S.shift;S.shift={...o,[vk]:v};const g=good(len(vk-1));S.shift=o;return g};
@@ -326,24 +326,26 @@ $('qn').onchange=()=>setQ($('qn').value);$('qd').onclick=()=>setQ(Q.n-1);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-log]');if(!b)return;const n=+b.dataset.log,w=b.closest('#info')?'#info':'#now';L[n]=Math.max(Date.now(),Math.abs(L[n]||0)+1)*(fast(n)?-1:1);keep();home();month();info();push(yOf(n));document.querySelector(w+' .log')?.focus()});
 
 // حجم الخط: ثلاث درجات تُحفظ على الجهاز
-const FS=[1,1.15,1.3],font=()=>{S.fs=FS[S.fs]?S.fs:0;document.querySelectorAll('main').forEach(m=>m.style.zoom=FS[S.fs]);$('fz2').textContent='حجم الخط: '+['عادي','كبير','أكبر'][S.fs]};
+const FS=[1,1.15,1.3],font=()=>{S.fs=FS[S.fs]?S.fs:0;document.querySelectorAll('main').forEach(m=>m.style.zoom=FS[S.fs]);$('fz2').innerHTML='أ <small>'+['عادي','كبير','أكبر'][S.fs]+'</small>';$('fz2').setAttribute('aria-label','حجم الخط: '+['عادي','كبير','أكبر'][S.fs])};
 $('fz2').onclick=()=>{S.fs=(S.fs+1)%3;save();font()};font();
 $('mine').addEventListener('click',async e=>{if(!e.target.closest('[data-csv]')||!dl)return;const rows=Object.keys(L).filter(fast).map(Number).sort((a,b)=>a-b).map(n=>{const h=at(n);return[W[wd(n)],`${h.d} ${MG[h.m-1]} ${h.y}`,new Date(n*D).toISOString().slice(0,10),names(n)||'تطوع'].map(x=>`"${x}"`).join(',')});
  try{await dl.save({filename:'sijill-al-siyam.csv',data:'\ufeff'+['اليوم,التاريخ الهجري,التاريخ الميلادي,نوع الصيام',...rows].join('\r\n')});$('ce').textContent='صُدِّر السجل.'}catch(x){$('ce').textContent='لم يُحفظ الملف. أعد المحاولة ووافق على التنزيل.'}});
 
 // التذكيرات: تقويمات جاهزة على الموقع يشترك فيها الهاتف
-const cal=()=>{const u=new URL(`cal/${$('cs').value}-${$('ch').value}.ics`,location.href).href;$('cb').href=u.replace(/^https?:/,'webcal:');$('cf').href=u};
-$('cs').value=S.off.includes('week')?'main':'all';if([...$('ch').options].some(o=>o.value==S.time.slice(0,2)))$('ch').value=S.time.slice(0,2);
-$('cs').onchange=$('ch').onchange=()=>{S.off=$('cs').value=='main'?['week']:[];S.time=$('ch').value+':00';save();cal();types();home();info()};cal();
+const droid=/Android/.test(navigator.userAgent),cal=()=>{const u=new URL(`cal/${$('cd').value}-${$('ch').value}.ics`,location.href).href;if(droid){$('cb').href=u;$('cb').download='ayyam-al-siyam.ics'}else $('cb').href=u.replace(/^https?:/,'webcal:');$('h1').hidden=droid;$('h2').hidden=!droid};
+$('cd').value=S.off.includes('week')?'main':'all';if([...$('ch').options].some(o=>o.value==S.time.slice(0,2)))$('ch').value=S.time.slice(0,2);
+$('cd').onchange=$('ch').onchange=()=>{S.off=$('cd').value=='main'?['week']:[];S.time=$('ch').value+':00';save();cal();types();home();info()};cal();
 // تصدير السجل
 dl={save:async f=>{const file=new File([f.data],f.filename,{type:'text/csv'});if(navigator.canShare?.({files:[file]}))return navigator.share({files:[file]});const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=f.filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}};
 // التثبيت
 const solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone,apple=/iPhone|iPad|iPod/.test(navigator.userAgent);let ask=null;
-if(!solo&&apple){$('inst').hidden=false;$('it').textContent='افتح الصفحة في Safari، ثم اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».'}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false;$('it').textContent='يعمل بلا إنترنت، ومن غير متجر.';$('ib').hidden=false});
+let hid=0;try{hid=localStorage.getItem('siyam-inst')}catch(e){}
+if(!solo&&apple&&!hid){$('inst').hidden=false;$('it').textContent='في Safari: زر المشاركة (Share)، ثم «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(hid)return;$('inst').hidden=false;$('it').textContent='يعمل بلا إنترنت، ومن غير متجر.';$('ib').hidden=false});
+$('ix').onclick=()=>{$('inst').hidden=true;try{localStorage.setItem('siyam-inst','1')}catch(e){}};
 $('ib').onclick=()=>{ask?.prompt();ask=null;$('inst').hidden=true};addEventListener('appinstalled',()=>{$('inst').hidden=true});
 if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
-const V=['home','calendar','virtues','reminders','sources'],route=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'home';for(const x of V)$('v-'+x).hidden=x!=v;document.querySelectorAll('#tabs a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+const V=['home','calendar','virtues','reminders','sources'],route=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'home';for(const x of V)$('v-'+x).hidden=x!=v;document.querySelectorAll('#tabs a').forEach(a=>a.hash=='#'+(v=='sources'?'virtues':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',route);
 const tick=()=>{const t=now();if(t!=today){const f=pick==today;today=t;if(f){pick=t;vk=at(t).k}draw();cards();types()}};document.addEventListener('visibilitychange',tick);setInterval(tick,60000);
 draw();cards();types();refs();route();
