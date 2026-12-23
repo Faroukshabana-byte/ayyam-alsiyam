@@ -344,7 +344,8 @@ if(!solo&&apple&&!hid){$('inst').hidden=false;$('it').textContent='في Safari: 
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(hid)return;$('inst').hidden=false;$('it').textContent='يعمل بلا إنترنت، ومن غير متجر.';$('ib').hidden=false});
 $('ix').onclick=()=>{$('inst').hidden=true;try{localStorage.setItem('siyam-inst','1')}catch(e){}};
 $('ib').onclick=()=>{ask?.prompt();ask=null;$('inst').hidden=true};addEventListener('appinstalled',()=>{$('inst').hidden=true});
-if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol!='file:'){const sw=navigator.serviceWorker;let had=!!sw.controller;sw.addEventListener('controllerchange',()=>{if(had)location.reload();had=true});sw.register('sw.js').then(g=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})).catch(()=>{})}
+navigator.storage?.persist?.().catch(()=>{});
 const V=['home','calendar','virtues','reminders','sources'],route=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'home';for(const x of V)$('v-'+x).hidden=x!=v;document.querySelectorAll('#tabs a').forEach(a=>a.hash=='#'+(v=='sources'?'virtues':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',route);
 const tick=()=>{const t=now();if(t!=today){const f=pick==today;today=t;if(f){pick=t;vk=at(t).k}draw();cards();types()}};document.addEventListener('visibilitychange',tick);setInterval(tick,60000);
