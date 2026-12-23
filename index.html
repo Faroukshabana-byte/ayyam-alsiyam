@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>أيام الصيام</title>
+<meta name="description" content="تذكير بصيام التطوع في غير رمضان، وفضل كل يوم بحديثه ومصدره.">
+<meta name="theme-color" content="#07393d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أيام الصيام">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08211f);--ink:light-dark(#0c2b2d,#e9f3ee);--soft:light-dark(#4b6466,#a5bfbb);--field:light-dark(#e3f1ee,#103532);--line:light-dark(#bdd5d1,#2a514d);--sea:#07393d;--moon:#fff1c4;--teal:#58c9c1;--coral:#ff8160;--gold:#d9a21b;--ram:#2f6b6e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.25;margin:0}
+h2{font-size:clamp(28px,4.5vw,40px)}h3{font-size:23px}p{margin:0;max-width:66ch}
+.band{padding-block:clamp(30px,4.5vw,60px);padding-inline:max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.sea{background:var(--sea);color:#f1f8f4;--soft:#b3d0cb;--line:#2f6467;--field:#0f4a4e}
+.soft{color:var(--soft)}
+button,select,input,.btn{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;padding:6px 14px}
+button,.btn{cursor:pointer}button:disabled{opacity:.4;cursor:default}
+.btn{display:inline-flex;align-items:center;text-decoration:none}
+.go{background:var(--coral);border-color:var(--coral);color:#2b0d04;font-weight:700}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#tabs{position:fixed;inset:auto 0 0;z-index:9;background:var(--sea);color:#dcece7;border-top:1px solid #2f6467;padding:7px max(2vw,6px) calc(7px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:4px}
+#tabs a{flex:1;max-width:190px;min-height:50px;display:grid;place-items:center;border-radius:10px;color:inherit;text-decoration:none;font-weight:500;font-size:clamp(13px,3.8vw,15px)}
+#tabs a[aria-current=page]{background:var(--moon);color:#0c2b2d;font-weight:700}
+main[hidden]{display:none}main{min-height:calc(100vh - 210px)}
+blockquote{font:22px/1.95 Amiri,"Times New Roman",serif;margin:6px 0 0;max-width:62ch}cite{font:14px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--soft);display:block}cite+blockquote{margin-top:14px}
+i.d{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ram);flex:none}
+h3,h4,summary{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}h3{font-weight:700;line-height:1.45}i.big{background:var(--gold)}i.white{background:#fff1c4;box-shadow:inset 0 0 0 1.5px light-dark(#b99a4c,#fff1c4)}i.week{background:var(--teal)}i.no{background:none;border:2px solid light-dark(#c23b3b,#ff9d9d)}i.fard{background:var(--ram);border-radius:3px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}.key span{display:flex;gap:7px;align-items:center}
+cite a,.acc a{color:inherit;text-underline-offset:4px}cite a{display:inline-block;padding-block:3px}
+.log::before{content:"";width:18px;height:18px;border:2px solid;border-radius:50%;margin-inline-end:9px;flex:none}.log[aria-pressed=true]::before{background:#032a28;box-shadow:inset 0 0 0 3px var(--teal)}
+.log{display:inline-flex;align-items:center;justify-content:center;background:var(--coral);border-color:var(--coral);color:#2b0d04;font-weight:700;padding-inline:20px}#now .log{flex:1 1 100%;max-width:460px;min-height:54px;font-size:18px}
+.log[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#032a28;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+body{padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sea);z-index:9}
+#inst{background:var(--moon);color:#0c2b2d;padding:14px max(5vw,16px);display:grid;gap:8px}#inst[hidden]{display:none}#inst button{border-color:#0c2b2d;justify-self:start}
+</style></head><body>
+<nav id="tabs" aria-label="أقسام التطبيق"><a href="#home">الرئيسية</a><a href="#calendar">التقويم</a><a href="#virtues">الفضائل</a><a href="#reminders">التذكير</a><a href="#sources">المصادر</a></nav>
+
+<main id="v-home">
+<div id="inst" hidden><b>ثبّت التطبيق على هاتفك مجانًا</b><span id="it"></span><button id="ib" hidden>تثبيت التطبيق</button></div>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,17vw,150px);gap:4px 20px;align-items:center}.hd{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}#fz2{font-size:14px;min-height:44px;padding:4px 14px}
+.top h1{font-size:24px;color:var(--moon)}
+#day{font:700 clamp(34px,6vw,50px)/1.15 "Reem Kufi",Tahoma,sans-serif;margin:0}
+#moon{width:100%;max-width:270px;margin:auto;display:block}
+#say{font-size:17px;margin-top:4px;font-weight:500}#say:empty{display:none}
+.duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px 56px;align-items:start}
+#now h2{margin-bottom:2px}#now .big{font-size:19px;font-weight:500;margin-top:14px}
+#mine{background:var(--field);border-radius:14px;padding:18px 20px;margin-bottom:26px}#mine b{font:700 38px/1.2 "Reem Kufi",Tahoma,sans-serif;display:block}
+#qada{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:26px}#qada .acts{align-items:end}#qada label{font-size:14px}#qn{display:block;width:8.5em;font-size:16px;background:var(--bg)}
+#dua{border-top:1px solid var(--line);margin-top:30px;padding-top:24px}#mine small{display:block;font-size:14px;margin-top:8px}
+#next button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:11px 2px;text-align:start;line-height:1.5}
+#next b{font-size:17px}#next small{font-size:14px;color:var(--soft);grid-column:2}#next em{font-style:normal;font-size:14px}
+#soon{margin-bottom:26px}#mine details{margin-top:8px}.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 10px;align-items:center;font-size:14px;margin:4px 0 14px}.bars i{height:12px;background:var(--teal);border-radius:3px}.bars em{font-style:normal}#qada a{color:inherit}#dua cite{margin-top:2px}
+@media(max-width:760px){.duo{display:flex;flex-direction:column;align-items:stretch;gap:0}.duo>div{display:contents}#now{margin-bottom:32px}#qada{margin-bottom:0}#dua{order:5}}
+</style>
+<header class="band sea" style="padding-block:clamp(12px,2vw,24px) clamp(18px,2.4vw,28px)"><div class="in top"><div class="hd"><h1>أيام الصيام</h1><button id="fz2"></button></div><div><div id="day"></div><div id="greg" class="soft"></div><p id="say"></p></div>
+<svg id="moon" viewBox="0 0 200 200" role="img" aria-label="هيئة القمر اليوم"></svg></div></header>
+<section class="band"><div class="in duo"><div><div id="now"></div><div id="dua"></div></div><div><div id="soon"><h3 style="margin-bottom:10px">الصيام القادم</h3><div id="next"></div></div><div id="mine"></div><div id="qada"><h3>قضاء رمضان</h3><p class="soft" id="qs"></p><div class="acts" style="margin-top:12px"><label>الأيام الباقية عليك<input type="number" id="qn" inputmode="numeric" min="0" max="999" value="0"></label><button id="qd">قضيتُ يومًا</button></div></div></div></div></section>
+</main>
+
+<main id="v-calendar" hidden>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mon{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:start}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:16px}
+#cal span{text-align:center;font-size:13px;color:var(--soft)}
+#cal button{position:relative;padding:4px 0;min-height:60px;line-height:1.25;border:1px solid transparent;background:var(--field);display:grid;place-content:center;text-align:center}
+#cal b{font-size:19px}#cal small{font-size:13px;opacity:.85}
+#cal .big{background:var(--gold);color:#241800}#cal .white{background:#fff4d1;border-color:#d2b566;color:#2c2404}#cal .week{background:var(--teal);color:#032a28}
+#cal .fard{background:var(--ram);color:#fff}#cal .no{background:none;border:2px solid light-dark(#c23b3b,#ff9d9d)}
+#cal .t b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+#cal button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+#cal .done::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:8px;height:4px;border:solid;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+#info{background:var(--field);border-radius:14px;padding:22px}#info ul{padding:0;list-style:none;margin:12px 0 0}#info li{margin-bottom:12px}
+summary{cursor:pointer;min-height:44px;padding-block:9px}
+.fix{margin-top:14px;font-size:15px}.fix div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#yr summary{font-weight:700;font-size:20px}#yl{min-width:5em;text-align:center}
+#map i{background:var(--c)}#map{--c:#1f5357}
+#map button{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center;width:100%;border:0;border-radius:8px;padding:4px 8px;text-align:start}
+#map button[aria-current=true]{background:var(--field)}
+#map .r{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;align-items:center}
+#map i{width:100%;max-width:20px;height:auto;aspect-ratio:1;margin:auto}#map i.big{background:var(--gold)}#map i.white{background:var(--moon);box-shadow:none}#map i.week{background:var(--teal)}#map i.fard{background:var(--ram)}#map i.no{background:none;border-color:#ff9d9d}
+#map i.t{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:760px){.mon{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:640px){#map button{grid-template-columns:minmax(0,1fr);gap:0;padding:6px 4px}#map .r{gap:2px}#map i.no{border-width:1.5px}}
+</style>
+<section class="band" id="month"><div class="in">
+<div class="bar"><h2 id="mt"></h2><div class="nav"><button id="mp">السابق</button><button id="mt0">اليوم</button><button id="mn">التالي</button></div></div>
+<div class="mon"><div><div id="cal"></div><div class="key" id="key"></div>
+<details class="fix soft"><summary>هل تختلف بداية الشهر في بلدك؟</summary>عدِّلها بعد إعلان الرؤية الرسمي.<div><button id="fm">بدأ قبله بيوم</button><button id="fp">بدأ بعده بيوم</button><button id="fz">إلغاء التعديل</button></div><span id="fs"></span></details></div>
+<div id="info" aria-live="polite"></div></div>
+</div></section>
+<section class="band sea" style="padding-block:18px"><div class="in"><details id="yr"><summary>عرض السنة كاملة</summary>
+<div class="bar" style="margin-top:8px"><p class="soft">كل صفٍّ شهر، وكل نقطةٍ يوم. اضغط الشهر لعرض أيامه.</p><div class="nav"><button id="yp">السنة السابقة</button><strong id="yl"></strong><button id="yn">السنة التالية</button></div></div><div id="map"></div></details></div></section>
+</main>
+
+<main id="v-virtues" hidden>
+<style>
+.acc details{border-top:1px solid var(--line)}.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;padding-block:15px}.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:10px;height:10px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);grid-column:3;grid-row:1;margin-inline-end:6px}.acc details[open]>summary::after{transform:rotate(-135deg)}
+.acc summary h3{font-size:21px}.acc summary span{grid-column:2;color:var(--soft);font-size:15px}
+.acc .body{padding:0 24px 24px;display:grid;gap:16px}.acc h4{margin:0 0 2px;font-size:16px}
+.acc ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}.src h4{color:var(--ink)}.plain summary{grid-template-columns:minmax(0,1fr) auto}.plain summary::after{grid-column:2}.plain summary h3{font-size:19px}.plain .body{padding-inline:0;gap:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;margin-top:48px}.two h2{margin-bottom:14px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.acc .body{padding-inline:0}}
+</style>
+<section class="band acc"><div class="in"><h2>فضائل أيام الصيام</h2><p class="soft" style="margin:6px 0 20px">اضغط على اليوم لقراءة الحديث وقول الفقهاء، والمصدر مذكور تحت كل نص ويُفتح بالضغط عليه.</p><div id="why"></div>
+<div class="two"><div><h2>أيام لا تُصام</h2><div class="plain" id="ban"></div></div><div><h2>أحكام يُسأل عنها</h2><div class="plain" id="ask"></div></div></div><p style="margin-top:36px"><a href="#sources">جميع المراجع والمصادر</a></p></div></section>
+</main>
+
+<main id="v-reminders" hidden>
+<style>
+.rem ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px 56px}.rem h3{margin-bottom:12px}
+#types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#types button{text-align:start;display:flex;gap:9px;align-items:center;padding-inline:10px}#types button::before{content:"";width:18px;height:18px;border:2px solid;border-radius:5px;flex:none}
+#types button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}#types button[aria-pressed=true]::before{background:var(--moon);box-shadow:inset 0 0 0 3px var(--sea)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:24px}.pair label{font-weight:500}.pair input,.pair select{display:block;width:100%;background:var(--field);font-size:16px}
+#rb{width:100%;min-height:52px;font-size:18px}#dl{margin-top:10px}
+.alt{grid-column:1/-1;background:var(--field);border-radius:14px;padding:20px 22px}.alt p{margin:4px 0 14px}
+@media(max-width:760px){.rem ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band rem"><div class="in"><h2>التذكير بالصيام</h2><p class="soft">يصلك التنبيه في الليلة السابقة لكل يوم صيام، من تقويم هاتفك، ولو كان التطبيق مغلقًا.</p>
+<form id="rf"><ol><li><h3>اختر الأيام والوقت</h3><div class="pair" style="grid-template-columns:minmax(0,1fr)"><label>الأيام<select id="cs"><option value="all">كل أيام الصيام</option><option value="main">من غير الاثنين والخميس</option></select></label><label>وقت التذكير<select id="ch"><option value="18">٦ مساءً</option><option value="19">٧ مساءً</option><option value="20" selected>٨ مساءً</option><option value="21">٩ مساءً</option><option value="22">١٠ مساءً</option></select></label></div>
+<a class="btn go" id="cb" style="width:100%;min-height:52px;justify-content:center;font-size:18px">إضافة التذكيرات إلى التقويم</a></li>
+<li><h3>كيف تعمل؟</h3><p>على آيفون: اضغط الزر ثم «اشتراك». وإذا ظهر خيار إزالة التنبيهات فاتركه متوقفًا، وإلا فلن يصلك تذكير.</p><p style="margin-top:8px">على أندرويد: <a id="cf" style="color:inherit" download>نزّل ملف التذكيرات</a> وافتحه بتطبيق التقويم.</p><p class="soft" style="margin-top:8px">التذكيرات محسوبة حتى نهاية سنة ٢٠٣١. ولتغيير الوقت أو الأيام، احذف التقويم القديم من إعدادات التقويم ثم أضف الجديد.</p></li>
+<li class="alt"><h3 style="margin:0">تذكير أسبوعي دائم</h3><p>تذكير بالاثنين والخميس بضغطة واحدة ومن غير ملف، ويتكرر كل أسبوع في تقويم Google. ولا يستثني رمضان والعيدين.</p><a class="btn" id="wk" target="_blank" rel="noopener">أضِفه إلى تقويم Google</a></li></ol></form></div></section>
+</main>
+
+<main id="v-sources" hidden>
+<style>
+#refs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px 56px;margin-top:30px}#refs h3{font-size:24px;margin-bottom:4px}#refs section{align-self:start}
+#refs ol{list-style:none;margin:14px 0 0;padding:0}#refs li{border-top:1px solid var(--line);padding-block:12px}#refs li a{color:inherit;text-underline-offset:4px;font-weight:500}#refs li p{font:19px/1.8 Amiri,"Times New Roman",serif}#refs small{display:block;font-size:14px;color:var(--soft)}
+@media(max-width:760px){#refs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in"><h2>المراجع والمصادر</h2><p style="margin-top:6px">كل حديث وكل حكم في التطبيق مأخوذ من المراجع الآتية. اضغط على المرجع لفتح نصه.</p><div class="acts"><button id="cp">نسخ قائمة المصادر</button><span id="cs" role="status" style="align-self:center"></span></div><div id="refs"></div></div></section>
+</main>
+
+<footer class="band sea" style="padding-block:24px calc(96px + env(safe-area-inset-bottom,0px))"><div class="in soft">المواعيد محسوبة بتقويم أم القرى حتى سنة ١٥٠٠ هـ، وقد تختلف يومًا بحسب رؤية الهلال، والمعتمد هو الإعلان الرسمي في بلدك. التطبيق مستقل، ولا يصدر عن الأزهر الشريف ولا عن دار الإفتاء، وكل حكم فيه منسوب إلى مصدره برابط مباشر. وإن كنت مريضًا أو حاملًا أو مرضعًا فاستشر طبيبك قبل الصيام، وهذا تنبيه صحي لا حكم شرعي.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),D=864e5,A=n=>Number(n).toLocaleString('ar-EG',{useGrouping:false}),N=s=>s.replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
+const M=['المحرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'],MG=[...M];MG[10]='ذي القعدة';MG[11]='ذي الحجة';
+const W=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+// كل مصدر: الجهة، عنوان الصفحة، الرابط
+const IF=(id,t)=>['دار الإفتاء المصرية',t,'https://www.dar-alifta.org/ar/fatwa/details/'+id],AZ=(t,u)=>['الأزهر الشريف',t,u],SN=x=>'https://sunnah.com/'+x;
+const R={
+ arafa:IF(13034,'حكم صيام يوم عرفة'),hajj:IF(23981,'حكم صوم الحاج يوم عرفة'),arafaF:IF(23980,'فضل يوم عرفة والأعمال المستحبة فيه لغير الحاج'),
+ ten:IF(20678,'صيام أيام العشر من ذي الحجة'),tenF:IF(13020,'فضل العشر الأول من ذي الحجة'),niyyat:IF(23940,'الجمع بين نية القضاء والاثنين والخميس وعشر ذي الحجة'),
+ ashura:IF(21972,'حكم صيام يوم عاشوراء وإفراده بالصيام'),jumua:IF(19079,'صيام عاشوراء منفردًا إذا وافق يوم الجمعة'),
+ six:IF(16970,'فضل وثواب صيام الست من شوال'),sixT:IF(16971,'صيام الستة من شوال متتابعين بعد العيد'),sixQ:IF(12497,'صيام الست من شوال وجمعها مع نية القضاء'),
+ white:IF(12420,'المراد بالأيام البيض وأصل تسميتها'),white13:IF(11109,'حكم صيام الثالث عشر من ذي الحجة'),
+ week:IF(19840,'صيام الاثنين والخميس بنية القضاء أو النفل'),shaban:IF(22462,'حكم الإكثار من الصوم في شهر شعبان'),
+ tashriq:IF(18972,'حكم صيام أيام التشريق للمتمتع'),shakk:IF(16796,'حكم صيام يوم الشك'),niyya:IF(18462,'مدى صحة نية صيام التطوع آخر النهار'),
+ two:IF(12039,'الجمع بين نيتين في الصيام'),rajab:IF(22377,'حكم صيام شهر رجب'),r27:IF(20045,'حكم صيام السابع والعشرين من شهر رجب'),sick:IF(23972,'حكم ترك الصوم في يوم عرفة للمريض'),any:IF(12490,'الصيام تطوعًا في رجب وشعبان دون غيرهما'),
+ hurum:IF(22376,'حكم الصيام في شهر رجب والأشهر الحرم'),hurumF:IF(24081,'حكم صوم يوم رأس السنة الهجرية'),dawud:IF(19558,'حكم صيام سيدنا داود عليه السلام'),breakF:IF(19464,'حكم إتمام صيام التطوع لمن بدأ فيه وقضائه إذا أفسده'),
+ zHurum:AZ('العبادات التي يُستحب الإكثار منها في الأشهر الحرم','https://azhar.eg/fatwacenter/language/en-us/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%D8%A7%D8%AA/ArtMID/12966/ArticleID/62561'),
+ zTen:AZ('الجامع الأزهر يوضح فضل عشر ذي الحجة','https://www.azhar.eg/alazhar/details-mosque/ArtMID/1148/ArticleID/93930/%D8%A8%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D8%B4%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9-%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1-%D9%8A%D9%88%D8%B6%D8%AD-%D9%81%D8%B6%D9%84-%D8%B9%D8%B4%D8%B1-%D8%B0%D9%8A-%D8%A7%D9%84%D8%AD%D8%AC%D8%A9'),
+ zAshura:AZ('حكم صيام يوم عاشوراء إذا وافق يوم السبت','https://www.azhar.eg/fatwacenter/fatwadetails/ArtMID/7551/ArticleID/51646/%D8%AD%D9%83%D9%85-%D8%B5%D9%8A%D8%A7%D9%85160%D9%8A%D9%88%D9%85-%D8%B9%D8%A7%D8%B4%D9%88%D8%B1%D8%A7%D8%A1160%D8%A5%D8%B0%D8%A7-%D9%88%D8%A7%D9%81%D9%82-%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA'),
+ zSix:AZ('صيام الأيام البيض وست شوال كصيام الدهر','https://azhar.eg/fatwacenter/fatwadetails/ArtMID/7551/ArticleID/91939/%D8%B5%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D8%A3%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6-%D9%88%D8%B3%D8%AA-%D8%B4%D9%88%D8%A7%D9%84-%D9%83%D8%B5%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D8%AF%D9%87%D8%B1'),
+ zWhite:AZ('صيام الأيام البيض','https://azhar.eg/fatwacenter/fatwa/shobohat/PgrID/13002/PageID/56/ArtMID/7987/ArticleID/58751'),
+ zShaban:AZ('الصيام في شهر شعبان','https://azhar.eg/fatwacenter/fatwa/qadaya/PgrID/13003/PageID/1/ArtMID/7988/ArticleID/80297'),
+ zShakk:AZ('الصيام في شهر شعبان ويوم الشك','https://azhar.eg/fatwacenter/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%88-%D8%A7%D9%86%D8%B4%D8%B7%D8%A9/%D8%A3%D9%86%D8%B4%D8%B7%D8%A9-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2/ArtMID/12898/ArticleID/98580/%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%85-%D9%81%D9%8A-%D8%B4%D9%87%D8%B1-%D8%B4%D8%B9%D8%A8%D8%A7%D9%86'),
+ zQada:AZ('الجمع بين صيام الست من شوال وصيام القضاء الواجب','https://azhar.eg/fatwacenter/bo7ooth/articles/ArtMID/8791/ArticleID/81434/%D9%87%D9%84-%D9%8A%D8%AC%D9%88%D8%B2-%D8%A7%D9%84%D8%AC%D9%85%D8%B9-%D8%A8%D9%8A%D9%86-%D8%B5%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D8%B3%D9%91%D9%90%D8%AA-%D9%85%D9%86-%D8%B4%D9%88%D8%A7%D9%84-%D9%88%D8%A8%D9%8A%D9%86-%D8%B5%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%A7%D8%AC%D8%A8%D8%9F'),
+ zRajab:AZ('حكم الصيام في شهر رجب','http://service.azhar.eg/Services/FatawaBank/2160/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B5-%D9%8A-%D8%A7%D9%85-%D9%81%D9%8A-%D8%B4%D9%87%D8%B1-%D8%B1%D8%AC%D8%A8?mode=research'),
+ zDua:AZ('آداب الصيام وسننه، ملتقى رياض الصائمين بالجامع الأزهر','https://azhar.eg/details/ArtMID/821/ArticleID/69339/%D9%85%D9%84%D8%AA%D9%82%D9%89-171%D8%B1%D9%8A%D8%A7%D8%B6-%D8%A7%D9%84%D8%B5%D8%A7%D8%A6%D9%85%D9%8A%D9%86187-%D8%A8%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9-%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1-%D9%8A%D8%A8%D9%8A%D9%86-%D8%A2%D8%AF%D8%A7%D8%A8-%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%85-%D9%88%D8%B3%D9%86%D9%86%D9%87'),
+ zWeek:AZ('أحكام الصيام، هيئة كبار العلماء','https://azhar.eg/ramadan1443/ahkam.htm')};
+// n الاسم، w الموعد، f الفضل، why البيان، h الأحاديث [النص، التخريج، الرابط]، q قول الفقهاء، l مفاتيح المصادر
+const T={
+ arafa:{n:'يوم عرفة',c:'big',w:'9 من ذي الحجة، لغير الحاج',f:'يُكفِّر الله به ذنوب سنتين: السنة الماضية والسنة المستقبلة.',why:'صومه سنة مؤكدة لغير الحاج. أما الحاج فالأفضل له الفطر اقتداءً بالنبي ﷺ، وليقوى على الذكر والدعاء.',h:[['«صِيَامُ يَوْمِ عَرَفَةَ أَحْتَسِبُ عَلَى اللهِ أَنْ يُكَفِّرَ السَّنَةَ الَّتِي قَبْلَهُ وَالسَّنَةَ الَّتِي بَعْدَهُ»','صحيح مسلم (1162)',SN('muslim:1162a')]],q:['«وأما صوم يوم عرفة: ففي حق غير الحاج مستحب، لكثرة الأحاديث الواردة بالندب إلى صومه»','الكاساني الحنفي، بدائع الصنائع (2/79)'],l:['arafa','hajj','arafaF','zHurum']},
+ ten:{n:'الأيام الأولى من ذي الحجة',c:'big',w:'من 1 إلى 8 من ذي الحجة',f:'العمل الصالح فيها أحب إلى الله منه في سائر الأيام.',why:'يُستحب صومها لأن الصوم من جملة العمل الصالح. ويحرم صوم اليوم العاشر لأنه يوم عيد الأضحى.',h:[['«مَا مِنْ أَيَّامٍ العَمَلُ الصَّالِحُ فِيهَا أَحَبُّ إِلَى اللهِ مِنْ هَذِهِ الأَيَّامِ» يعني أيام العشر','سنن أبي داود (2438)، وأصله في صحيح البخاري (969)',SN('abudawud:2438')]],q:['«ليس في صوم هذه التسعة كراهة، بل هي مستحبة استحبابًا شديدًا، لا سيما التاسع منها، وهو يوم عرفة»','النووي الشافعي، شرح صحيح مسلم (8/71)'],l:['ten','tenF','niyyat','zTen']},
+ ashura:{n:'عاشوراء',c:'big',w:'10 من المحرم، والأكمل صوم 9 و10 و11',f:'يُكفِّر الله بصوم عاشوراء ذنوب السنة الماضية.',why:'هو ذكرى نجاة موسى عليه السلام وقومه، وقد صامه النبي ﷺ وأمر بصيامه. ويجوز إفراد العاشر بالصيام من غير كراهة.',h:[['«وَصِيَامُ يَوْمِ عَاشُورَاءَ أَحْتَسِبُ عَلَى اللهِ أَنْ يُكَفِّرَ السَّنَةَ الَّتِي قَبْلَهُ»','صحيح مسلم (1162)',SN('muslim:1162a')],['«فَأَنَا أَحَقُّ بِمُوسَى مِنْكُمْ» فصامه وأمر بصيامه','صحيح البخاري (2004)',SN('bukhari:2004')],['«لَئِنْ بَقِيتُ إِلَى قَابِلٍ لَأَصُومَنَّ التَّاسِعَ»','صحيح مسلم (1134)',SN('muslim:1134b')]],q:['«لا يُكره إفراد العاشر بالصيام على الصحيح من المذهب»','المرداوي الحنبلي، الإنصاف (3/346)'],l:['ashura','zAshura','zHurum']},
+ six:{n:'ستة أيام من شوال',c:'big',w:'أي ستة أيام من شوال بعد يوم العيد',f:'صومها مع رمضان كصيام الدهر.',why:'لأن الحسنة بعشر أمثالها: فرمضان بعشرة أشهر، والأيام الستة بشهرين، وذلك تمام السنة. ويجوز صومها متتابعة أو متفرقة، والتتابع بعد العيد أفضل، ولذلك يقترح التقويم الأيام من 2 إلى 7.',h:[['«مَنْ صَامَ رَمَضَانَ ثُمَّ أَتْبَعَهُ سِتًّا مِنْ شَوَّالٍ كَانَ كَصِيَامِ الدَّهْرِ»','صحيح مسلم (1164)',SN('muslim:1164a')]],q:['«يُستحب لمن صام رمضان أن يتبعه بستٍّ من شوال كلفظ الحديث»','الخطيب الشربيني الشافعي، مغني المحتاج (2/184)'],l:['six','sixT','zSix']},
+ white:{n:'الأيام البيض',c:'white',w:'13 و14 و15 من كل شهر هجري',f:'صوم ثلاثة أيام من كل شهر كصيام الدهر.',why:'سُمِّيت بذلك لاكتمال القمر وبياضه في لياليها. ويحرم صوم يوم 13 من ذي الحجة لأنه من أيام التشريق.',h:[['«وَصُمْ مِنَ الشَّهْرِ ثَلَاثَةَ أَيَّامٍ، فَإِنَّ الحَسَنَةَ بِعَشْرِ أَمْثَالِهَا، وَذَلِكَ مِثْلُ صِيَامِ الدَّهْرِ»','صحيح البخاري (1976)',SN('bukhari:1976')],['«يَا أَبَا ذَرٍّ، إِذَا صُمْتَ مِنَ الشَّهْرِ ثَلَاثَةَ أَيَّامٍ فَصُمْ ثَلَاثَ عَشْرَةَ وَأَرْبَعَ عَشْرَةَ وَخَمْسَ عَشْرَةَ»','جامع الترمذي (761)، وقال الترمذي: حديث حسن',SN('tirmidhi:761')]],l:['white','white13','zWhite']},
+ week:{n:'الاثنين والخميس',c:'week',w:'كل أسبوع',f:'تُعرض فيهما الأعمال على الله، فيُعرض عملك وأنت صائم.',why:'كان النبي ﷺ يتحرى صومهما، وصومهما من النفل الراتب.',h:[['«تُعْرَضُ الأَعْمَالُ يَوْمَ الاثْنَيْنِ وَالخَمِيسِ، فَأُحِبُّ أَنْ يُعْرَضَ عَمَلِي وَأَنَا صَائِمٌ»','جامع الترمذي (747)، وقال الترمذي: حديث حسن غريب',SN('tirmidhi:747')],['سُئل ﷺ عن صوم الاثنين فقال: «ذَاكَ يَوْمٌ وُلِدْتُ فِيهِ»','صحيح مسلم (1162)',SN('muslim:1162b')]],l:['week','zWeek']},
+ many:{n:'شعبان والمحرم',c:'big',w:'يُستحب الإكثار من الصيام فيهما',f:'المحرم أفضل الصيام بعد رمضان، وشعبان تُرفع فيه الأعمال.',why:'كان النبي ﷺ يُكثر الصوم في شعبان. ويُستحب الإكثار منه بلا حد لأكثره، وقيّده الشافعية بألا يُبتدأ الصيام بعد نصف شعبان ممن لا عادة له ولا سبب. ويأتي التذكير في أول كل شهر منهما.',h:[['«ذَلِكَ شَهْرٌ يَغْفُلُ النَّاسُ عَنْهُ بَيْنَ رَجَبٍ وَرَمَضَانَ، وَهُوَ شَهْرٌ تُرْفَعُ فِيهِ الأَعْمَالُ إِلَى رَبِّ العَالَمِينَ، فَأُحِبُّ أَنْ يُرْفَعَ عَمَلِي وَأَنَا صَائِمٌ»','في شعبان: سنن النسائي (2357)، وإسناده حسن، واستدل به مركز الأزهر العالمي للفتوى',SN('nasai:2357')],['«أَفْضَلُ الصِّيَامِ بَعْدَ رَمَضَانَ شَهْرُ اللهِ المُحَرَّمُ»','في المحرم: صحيح مسلم (1163)',SN('muslim:1163a')]],l:['shaban','zShaban','zHurum']},
+ hurum:{n:'رجب وذو القعدة',c:'big',w:'من الأشهر الحرم، ويأتي التذكير في أول كل شهر منهما',f:'الصوم في الأشهر الحرم آكد في الاستحباب لمضاعفة الثواب فيها.',why:'الأشهر الحرم أربعة: ذو القعدة وذو الحجة والمحرم ورجب. ولا يُعتقد في رجب فضل خاص لم يرد به الشرع.',h:[['«ذُو القَعْدَةِ وَذُو الحِجَّةِ وَالمُحَرَّمُ وَرَجَبُ مُضَرَ الَّذِي بَيْنَ جُمَادَى وَشَعْبَانَ»','صحيح البخاري (4662)، في تسمية الأشهر الحرم',SN('bukhari:4662')]],q:['«ونُدب صوم المحرم ورجب وشعبان، وكذا بقية الحرم الأربعة، وأفضلها المحرم فرجب»','الدردير المالكي، الشرح الكبير (1/516)'],l:['hurum','hurumF','zRajab']}};
+// صيام داود: لا موعد ثابتًا له في التقويم
+const DAW={n:'صيام داود عليه السلام',c:'week',w:'صوم يوم وإفطار يوم',f:'هو أحب صيام التطوع إلى الله.',why:'يُشترط ألا يُضعفك عن الواجبات والحقوق اللازمة لله ولعباده. ولا يُصام فيه يوم منهي عن صومه.',h:[['«وَأَحَبُّ الصِّيَامِ إِلَى اللهِ صِيَامُ دَاوُدَ» وفيه: «وَيَصُومُ يَوْمًا وَيُفْطِرُ يَوْمًا»','صحيح البخاري (1131)',SN('bukhari:1131')]],q:['«وأفضله صيام داود عليه السلام، كان يصوم يومًا ويفطر يومًا»','ابن قدامة الحنبلي، المقنع (ص 105)'],l:['dawud','any']};
+const DUA=[['«ذَهَبَ الظَّمَأُ وَابْتَلَّتِ العُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللهُ»','سنن أبي داود (2357)',SN('abudawud:2357')]];
+const GEN=[['«إِنَّ فِي الجَنَّةِ بَابًا يُقَالُ لَهُ الرَّيَّانُ، يَدْخُلُ مِنْهُ الصَّائِمُونَ يَوْمَ القِيَامَةِ»','صحيح البخاري (1896)',SN('bukhari:1896')],['«مَنْ صَامَ يَوْمًا فِي سَبِيلِ اللهِ بَعَّدَ اللهُ وَجْهَهُ عَنِ النَّارِ سَبْعِينَ خَرِيفًا»','صحيح البخاري (2840)',SN('bukhari:2840')]];
+// [العنوان، الحكم، الأحاديث، مفاتيح المصادر]
+const BAN=[
+ ['عيد الفطر وعيد الأضحى','يحرم صومهما باتفاق.',[['نَهَى النَّبِيُّ ﷺ عَنْ صَوْمِ يَوْمِ الفِطْرِ وَالنَّحْرِ','صحيح البخاري (1991)',SN('bukhari:1991')]],['tenF']],
+ ['أيام التشريق: 11 و12 و13 من ذي الحجة','يحرم صومها، ورُخِّص فيه للحاج المتمتع الذي لم يجد الهدي.',[['«أَيَّامُ التَّشْرِيقِ أَيَّامُ أَكْلٍ وَشُرْبٍ»','صحيح مسلم (1141)',SN('muslim:1141a')]],['tashriq','white13']],
+ ['إفراد يوم الجمعة','يُكره عند جمهور الفقهاء إلا مع يوم قبله أو بعده، أو إذا وافق عادةً أو يومًا فاضلًا كعرفة وعاشوراء. وأجازه المالكية.',[['«لَا يَصُومَنَّ أَحَدُكُمْ يَوْمَ الجُمُعَةِ إِلَّا يَوْمًا قَبْلَهُ أَوْ بَعْدَهُ»','صحيح البخاري (1985)',SN('bukhari:1985')]],['jumua','zAshura']],
+ ['يوم الشك: 30 من شعبان','يُنهى عن صومه احتياطًا لرمضان، ويجوز عند الجمهور لمن وافق عادته، أو صامه قضاءً أو نذرًا.',[['«لَا يَتَقَدَّمَنَّ أَحَدُكُمْ رَمَضَانَ بِصَوْمِ يَوْمٍ أَوْ يَوْمَيْنِ، إِلَّا أَنْ يَكُونَ رَجُلٌ كَانَ يَصُومُ صَوْمَهُ فَلْيَصُمْ ذَلِكَ اليَوْمَ»','صحيح البخاري (1914)',SN('bukhari:1914')]],['shakk','zShakk']]];
+const ASK=[
+ ['متى أنوي صيام التطوع؟','تصح نيته في النهار ما لم تأتِ بمفطر منذ الفجر. والمختار في فتوى دار الإفتاء صحتها ولو بعد الزوال، وفي ذلك خلاف بين الفقهاء. أما صيام القضاء فتجب نيته قبل الفجر.',[],['niyya','sixQ']],
+ ['عليَّ قضاء من رمضان، فبمَ أبدأ؟','الأفضل أن تبدأ بالقضاء. ويجوز أن تصوم الست من شوال وتؤخره، بشرط أن تتمه قبل حلول رمضان التالي.',[],['sixQ']],
+ ['هل أجمع بين نية القضاء ونية التطوع؟','المسألة خلافية. أجازته دار الإفتاء ويحصل به أصل ثواب التطوع، والأكمل عندها إفراد كل صيام بيوم. ويرى مركز الأزهر العالمي للفتوى أن الأولى ألا يُجمع بينهما، فتُتم الفريضة ثم تصوم ما شئت من النوافل.',[],['niyyat','zQada']],
+ ['وافق الخميس أحد الأيام البيض، فهل يكفي صيام واحد؟','نعم، يجوز الجمع بين سُنَّتين في صيام يوم واحد.',[],['two','zQada']],
+ ['ما حكم الصيام في رجب؟','يُستحب عند جمهور الفقهاء، بشرط ألا يعتقد الصائم فيه فضلًا خاصًّا لم يرد به الشرع. وكره الحنابلة إفراد رجب كله بالصوم. وأفتت دار الإفتاء باستحباب صيام يوم 27 منه.',[],['zRajab','rajab','r27']],
+ ['أفطرتُ في صيام التطوع، فهل عليَّ قضاء؟','ينبغي إتمام صوم التطوع لمن بدأه، ويُباح الفطر لعذر باتفاق. ومن أفطر بغير عذر استُحب له قضاء اليوم، خروجًا من خلاف من أوجبه.',[],['breakF']],
+ ['عجزتُ عن الصيام لمرض، فهل عليَّ شيء؟','لا شيء عليك، لأن صيام التطوع غير واجب.',[],['sick']]];
+const K=Object.keys(T);
+let S={off:[],time:'20:00',years:'5',shift:{},fs:0},L={},Q={n:0,t:0},dl=null;
+try{S={...S,...JSON.parse(localStorage.getItem('siyam')||'{}')};L=JSON.parse(localStorage.getItem('siyam-log')||'{}');Q={...Q,...JSON.parse(localStorage.getItem('siyam-qada')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('siyam',JSON.stringify(S))}catch(e){}},keep=()=>{try{localStorage.setItem('siyam-log',JSON.stringify(L))}catch(e){}};
+
+// بدايات الشهور: مرساة 1 رجب 1448 = 10 ديسمبر 2026، والباقي من تقويم أم القرى
+const uq=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',timeZone:'UTC'}),hd=n=>+uq.formatToParts(new Date(n*D)).find(p=>p.type=='day').value;
+const K0=1448*12+6,N0=Date.UTC(2026,11,10)/D,B={[K0]:N0};let lo=K0,hi=K0;
+const base=k=>{while(hi<k){const s=B[hi]+29;B[++hi]=hd(s)==1?s:s+1}while(lo>k){const s=B[lo]-29;B[--lo]=hd(s)==1?s:s-1}return B[k]};
+const start=k=>base(k)+(S.shift[k]||0),len=k=>start(k+1)-start(k);
+const at=n=>{let k=K0+Math.floor((n-N0)/29.53);while(start(k)>n)k--;while(start(k+1)<=n)k++;return{k,y:Math.floor(k/12),m:k%12+1,d:n-start(k)+1}};
+const now=()=>{const t=new Date;return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/D},wd=n=>(n+4)%7;
+const G=(n,o={day:'numeric',month:'long',year:'numeric'})=>new Intl.DateTimeFormat('ar-EG',{...o,calendar:'gregory',timeZone:'UTC'}).format(new Date(n*D));
+const status=(m,d)=>m==9?'fard':(m==10&&d==1)||(m==12&&d>9&&d<14)?'no':'';
+const all=(n,h=at(n))=>{const{m,d}=h,r=[];if(status(m,d))return r;
+ if(m==12&&d==9)r.push('arafa');if(m==12&&d<9)r.push('ten');if(m==1&&d>8&&d<12)r.push('ashura');if(m==10&&d>1&&d<8)r.push('six');
+ if((m==1||m==8)&&d==1)r.push('many');if((m==7||m==11)&&d==1)r.push('hurum');if(d>12&&d<16)r.push('white');if(wd(n)==1||wd(n)==4)r.push('week');return r};
+const why=(n,h)=>all(n,h).filter(t=>!S.off.includes(t));
+const cls=(n,h=at(n))=>{const s=status(h.m,h.d);if(s)return s;const r=all(n,h);return r.length?T[r[0]].c:''};
+const label=(t,n,h=at(n))=>t=='week'?'يوم '+W[wd(n)]:t=='ashura'?({9:'تاسوعاء',10:'عاشوراء',11:N('11 من المحرم')})[h.d]:t=='many'||t=='hurum'?'أول '+MG[h.m-1]:T[t].n;
+const names=n=>{const h=at(n);return all(n,h).map(t=>label(t,n,h)).join('، و')};
+const days=x=>{const r=x%100;return x==1?'يوم واحد':x==2?'يومان':r>2&&r<11?A(x)+' أيام':r>10?A(x)+' يومًا':A(x)+' يوم'};
+const away=x=>x==0?'اليوم':x==1?'غدًا':x==2?'بعد غد':'بعد '+days(x);
+const hij=h=>`${A(h.d)} ${MG[h.m-1]}`,fast=n=>(L[n]||0)>0;
+const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const fat=l=>`<div class="src"><h4>المصادر</h4>${l.map(k=>`<cite>${R[k][0]}: ${link(R[k][2],N(R[k][1]))}</cite>`).join('')}</div>`;
+const quote=h=>h.map(([q,s,u])=>`<blockquote>${q}</blockquote><cite>${link(u,N(s))}</cite>`).join('');
+const share=(n,h=at(n))=>{const c=T[all(n,h)[0]],q=c.h[0];return`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${n==today?'صيام اليوم':'تذكير بالصيام'}: ${names(n)}
+${W[wd(n)]} ${hij(h)}، ${G(n)}
+
+${q[0]}
+${N(q[1])}`)}">مشاركة عبر واتساب</a>`};
+const logBtn=n=>`<button class="log" data-log="${n}" aria-pressed="${fast(n)}">${fast(n)?'سُجِّل صيامه':n==today?'صمتُ اليوم':'صمتُ هذا اليوم'}</button>`;
+
+let today=now(),pick=today,vk=at(today).k;
+const moon=d=>{const a=2*Math.PI*Math.min(d-.3,29.5)/29.53,c=Math.cos(a),r=84,wax=a<Math.PI;
+ const lit=`M100 16A${r} ${r} 0 0 ${wax?1:0} 100 184A${Math.abs(c)*r} ${r} 0 0 ${(c>0)==wax?0:1} 100 16Z`;
+ $('moon').innerHTML=`<defs><clipPath id="mc"><path d="${lit}"/></clipPath></defs><circle cx="100" cy="100" r="98" fill="#0f4a4e"/><circle cx="100" cy="100" r="84" fill="#0a2e32"/><path d="${lit}" fill="#fff1c4"/><g clip-path="url(#mc)" fill="#e9d79c"><ellipse cx="72" cy="66" rx="24" ry="19"/><ellipse cx="112" cy="58" rx="15" ry="11"/><ellipse cx="66" cy="112" rx="17" ry="25"/><ellipse cx="128" cy="92" rx="13" ry="10"/><circle cx="106" cy="148" r="9"/><circle cx="144" cy="126" r="6"/></g>`};
+const pad=x=>String(x).padStart(2,'0'),ymd=n=>new Date(n*D).toISOString().slice(0,10).replace(/-/g,'');
+const plus=t=>{const[a,b]=t.split(':').map(Number),z=Math.min(a*60+b+15,1439);return pad(Math.floor(z/60))+pad(z%60)+'00'};
+const gcal=(text,n,x='')=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(text)}&dates=${ymd(n)}T${S.time.replace(':','')}00/${ymd(n)}T${plus(S.time)}${x}`;
+const remind=n=>`<a class="btn" target="_blank" rel="noopener" href="${gcal('غدًا صيام: '+names(n),n-1)}">ذكِّرني في تقويم Google</a>`;
+
+const qada=()=>{let k=at(today).k+(at(today).m==9?1:0);while(k%12!=8)k++;const left=start(k)-today;if(document.activeElement!=$('qn'))$('qn').value=Q.n;$('qd').disabled=!Q.n;
+ $('qs').innerHTML=Q.n?`يبدأ رمضان القادم بعد ${days(left)} بحسب التقويم. والأفضل المبادرة بالقضاء قبله. (${link(R.sixQ[2],'المصدر')})`:Q.t?'لم يبقَ عليك قضاء. تقبّل الله منك.':'اكتب عدد الأيام التي أفطرتها، ثم أنقصها كلما قضيت يومًا.'};
+const setQ=n=>{Q={n:Math.max(0,Math.min(999,Math.round(+n)||0)),t:Math.max(Date.now(),Q.t+1)};try{localStorage.setItem('siyam-qada',JSON.stringify(Q))}catch(e){}qada();pushQ()};
+const home=()=>{const h=at(today),s=status(h.m,h.d),r=all(today,h);$('day').textContent=hij(h);$('greg').textContent=`${W[wd(today)]}، ${A(h.y)} هـ، الموافق ${G(today)}`;moon(h.d);
+ $('say').textContent=s=='fard'?'صيام اليوم فرض. تقبّل الله منك.':s?'لا يُصام هذا اليوم، فهو من أيام العيد والتشريق.':r.length?'':'ليس لهذا اليوم صيام مخصوص.';
+ const N4=[];for(let n=today+1;N4.length<4&&n<today+400;n++)if(all(n).length)N4.push(n);
+ const sn=[];for(let n=N4[3]+1;!sn.length&&n<today+400;n++)if(all(n).some(t=>['arafa','ten','ashura','six'].includes(t)))sn.push(n);
+ $('next').innerHTML=[...N4,...sn].map(n=>{const x=at(n);return`<button data-n="${n}"><i class="d ${cls(n,x)}"></i><b>${names(n)}</b><em>${away(n-today)}</em><small>${W[wd(n)]} ${hij(x)}، ${G(n,{day:'numeric',month:'long'})}</small></button>`}).join('');
+ const f=!s&&r.length?today:N4[0],fh=at(f),t=all(f,fh)[0],c=T[t];
+ $('now').innerHTML=`<p class="soft">${f==today?'صيام اليوم':'أقرب صيام: '+away(f-today)}</p><h2>${names(f)}</h2><p class="big" style="background:none">${c.f}</p>${quote(c.h.slice(0,1))}<div class="acts">${f==today?logBtn(f):remind(f)}${share(f)}<button data-n="${f}">التفاصيل</button></div>`;
+ const m0=start(h.k),mc=Object.keys(L).filter(n=>fast(n)&&+n>=m0&&+n<m0+len(h.k)).length,y0=start(h.y*12),yc=Object.keys(L).filter(n=>fast(n)&&+n>=y0&&+n<start(h.y*12+12)).length;
+ const ct={};for(const n in L)if(fast(n)&&+n>=y0&&+n<start(h.y*12+12)){const t=all(+n)[0]||'x';ct[t]=(ct[t]||0)+1}const by=`<small>${[...K,'x'].filter(t=>ct[t]).map(t=>`${t=='x'?'أيام أخرى':T[t].n}: ${A(ct[t])}`).join('، ')}</small>`;
+ $('dua').innerHTML=`<h3>دعاء الإفطار</h3>${quote(DUA)}<cite>${R.zDua[0]}: ${link(R.zDua[2],R.zDua[1])}</cite>`;qada();
+ const lg=Object.keys(L).filter(fast).map(Number),mx=Math.max(1,...M.map((x,i)=>lg.filter(n=>n>=start(h.y*12+i)&&n<start(h.y*12+i+1)).length)),op=$('mine').querySelector('details')?.open;
+ $('mine').innerHTML=mc||yc?`<span>صيامك في ${MG[h.m-1]}</span><b>${mc?days(mc):'لم يُسجَّل بعد'}</b><span class="soft">وفي سنة ${A(h.y)} هـ: ${days(yc)}. تقبّل الله منك.</span>${by}<details><summary>إحصاء السنة وتصدير السجل</summary><div class="bars">${M.map((x,i)=>{if(i==8)return'';const a=start(h.y*12+i),c=lg.filter(n=>n>=a&&n<start(h.y*12+i+1)).length;return`<span>${x}</span><i style="width:${c/mx*100}%"></i><em>${A(c)}</em>`}).join('')}</div><button data-csv ${dl?'':'disabled'}>تصدير السجل كاملًا</button><p id="ce" class="soft" role="status"></p></details>`:`<h3>سجل صيامك</h3><p class="soft">سجِّل كل يوم تصومه، ليظهر لك هنا ما صمته في الشهر والسنة.</p>`;if(op&&$('mine').querySelector('details'))$('mine').querySelector('details').open=true};
+
+const year=()=>{const y=Math.floor(vk/12);$('yl').textContent=A(y)+' هـ';$('yp').disabled=y<=1447;$('yn').disabled=y>=1500;
+ $('map').innerHTML=M.map((x,i)=>{const k=y*12+i,s=start(k);let r='';for(let j=0;j<len(k);j++)r+=`<i class="d ${cls(s+j,{k,m:i+1,d:j+1})}${s+j==today?' t':''}"></i>`;return`<button data-k="${k}" aria-current="${k==vk}"><span>${x}</span><span class="r">${r}</span></button>`}).join('')};
+const types=()=>{let n=today;while(![0,3].includes(wd(n)))n++;$('wk').href=gcal('غدًا صيام الاثنين أو الخميس',n,'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY=SU,WE'))};
+
+const good=l=>l==29||l==30;
+const okShift=v=>{if(Math.abs(v)>1)return false;const o=S.shift;S.shift={...o,[vk]:v};const g=good(len(vk-1));S.shift=o;return g};
+const settle=v=>{for(const k in S.shift)if(+k>=vk)delete S.shift[k];if(v)for(let k=vk;k<vk+24;k++){S.shift[k]=v;if(good(len(k)))break}};
+const month=()=>{const s=start(vk),L_=len(vk),y=Math.floor(vk/12),m=vk%12+1,o=S.shift[vk]||0;$('mt').textContent=`${M[m-1]} ${A(y)}`;
+ $('mp').disabled=vk<=1447*12;$('mn').disabled=vk>=1500*12+11;
+ let q=[6,0,1,2,3,4,5].map(i=>`<span>${W[i].replace('ال','')}</span>`).join('')+'<span></span>'.repeat((wd(s)+1)%7);
+ for(let j=0;j<L_;j++){const n=s+j;q+=`<button data-n="${n}" class="${cls(n)}${n==today?' t':''}${fast(n)?' done':''}" aria-pressed="${n==pick}" aria-label="${W[wd(n)]} ${A(j+1)} ${MG[m-1]} ${names(n)}${fast(n)?'، سُجِّل صيامه':''}"><b>${A(j+1)}</b><small>${G(n,{day:'numeric'})}/${G(n,{month:'numeric'})}</small></button>`}
+ $('cal').innerHTML=q;$('fm').disabled=!okShift(o-1);$('fp').disabled=!okShift(o+1);$('fz').disabled=!o;$('fs').textContent=o?'عُدِّلت بداية هذا الشهر.':''};
+
+const info=()=>{const n=pick,h=at(n),s=status(h.m,h.d),r=all(n,h),p=x=>`<div style="margin-top:12px">${x}</div>`;let q=`<h3>${W[wd(n)]} ${hij(h)}</h3><div class="soft">${G(n)}${n<today?'':'، '+away(n-today)}</div>`;
+ if(s=='fard')q+=p('من أيام رمضان، وصيامه فرض.');
+ else if(s)q+=p(`${h.m==10?'عيد الفطر':h.d==10?'عيد الأضحى':'من أيام التشريق'}، ويحرم صومه.${fat(h.m==10||h.d==10?['tenF']:['tashriq'])}`);
+ else{if(r.length)q+='<ul>'+r.map(t=>`<li><b>${label(t,n,h)}</b><br>${T[t].f}${quote(T[t].h.slice(0,1))}</li>`).join('')+'</ul>';
+  else q+=p(wd(n)==5?'يُكره إفراد الجمعة بالصيام عند جمهور الفقهاء، فصُم معها الخميس أو السبت.'+fat(['jumua']):'صيام التطوع فيه جائز.'+fat(['any']));
+  if(h.m==8&&h.d==30)q+=p('هذا يوم الشك، فلا تصمه إلا إن وافق عادتك أو كان قضاءً أو نذرًا.'+fat(['shakk','zShakk']));
+  q+=`<div class="acts">${n<=today?logBtn(n):r.length?remind(n):''}${n>=today&&r.length?share(n):''}</div>`}
+ $('info').innerHTML=q};
+
+const cards=()=>{$('why').innerHTML=[...K,'daw'].map(t=>{const c=T[t]||DAW;let n=today;if(T[t])while(!all(n).includes(t))n++;
+ return`<details><summary><i class="d ${c.c}"></i><h3>${c.n}</h3><span>${N(c.w)}</span></summary><div class="body"><div><h4>الفضل</h4><p>${c.f}</p>${quote(c.h)}</div><div><h4>البيان</h4><p>${N(c.why)}</p>${c.q?`<blockquote>${c.q[0]}</blockquote><cite>${N(c.q[1])}</cite>`:''}</div>${T[t]?`<div><h4>الموعد القادم</h4><p>${W[wd(n)]} ${hij(at(n))}، الموافق ${G(n)}</p></div>`:''}${fat(c.l)}</div></details>`}).join('')
+ +`<details><summary><i class="d fard"></i><h3>فضل الصيام عامة</h3><span>أحاديث في فضل الصيام</span></summary><div class="body"><div>${quote(GEN)}</div></div></details>`;
+ const qa=a=>a.map(([q,b,h,l])=>`<details><summary><h3>${N(q)}</h3></summary><div class="body"><p>${N(b)}</p>${h.length?`<div>${quote(h)}</div>`:''}${fat(l)}</div></details>`).join('');$('ban').innerHTML=qa(BAN);$('ask').innerHTML=qa(ASK);
+};
+// شاشة المصادر: تُبنى من البيانات نفسها، فلا يغيب عنها مصدر مستعمل في التطبيق
+const refs=()=>{const seen={},H=[...K.flatMap(t=>T[t].h),...DAW.h,...GEN,...DUA,...BAN.flatMap(x=>x[2])].filter(x=>!seen[x[0]]&&(seen[x[0]]=1)).map(([q,s,u])=>[q,s.replace(/^في (شعبان|المحرم): /,''),u]);
+ const books=['صحيح البخاري','صحيح مسلم','سنن أبي داود','جامع الترمذي','سنن النسائي'],au=['الإمام البخاري','الإمام مسلم','الإمام أبي داود السجستاني','الإمام الترمذي','الإمام النسائي'];H.sort((a,b)=>books.findIndex(x=>a[1].startsWith(x))-books.findIndex(x=>b[1].startsWith(x)));
+ const Fq={arafa:'arafaF',ten:'niyyat',ashura:'ashura',six:'sixT',hurum:'hurumF'},F=K.filter(t=>T[t].q).map(t=>[T[t].q[0],T[t].q[1],R[Fq[t]]]).concat([[...DAW.q,R.dawud]]),by=o=>Object.values(R).filter(x=>x[0].startsWith(o));
+ const box=(h,d,l)=>`<section><h3>${h}</h3><p class="soft">${d}</p><ol>${l.join('')}</ol></section>`,pg=x=>`<li>${link(x[2],N(x[1]))}</li>`;
+ $('refs').innerHTML=box('كتب السنة',books.map((b,i)=>`${b} ل${au[i].slice(1)}`).join('، ')+'. الروابط إلى نصوصها في موقع sunnah.com.',H.map(([q,s,u])=>`<li><p>${q}</p>${link(u,N(s))}</li>`))
+ +`<div style="display:grid;gap:44px;align-content:start">${box('الأزهر الشريف','صفحات من موقع الأزهر الشريف ومركز الأزهر العالمي للفتوى الإلكترونية.',by('الأزهر').map(pg))}${box('كتب الفقه وشروح الحديث','نصوص منقولة بواسطة فتاوى دار الإفتاء المصرية.',F.map(([q,s,x])=>`<li><p>${q}</p><b>${N(s)}</b><small>نقلته فتوى: ${link(x[2],N(x[1]))}</small></li>`))}</div>`
+ +box('دار الإفتاء المصرية','الفتاوى المنشورة في موقعها الرسمي.',by('دار').map(pg))+box('حساب المواعيد','التواريخ الهجرية.',['<li><b>تقويم أم القرى</b><small>التقويم الهجري الرسمي في المملكة العربية السعودية، كما هو مضمَّن في متصفح هاتفك.</small></li>']);
+ const line=(t,u)=>`- ${N(t)}
+  ${u}`;
+ $('cp').onclick=async()=>{const t=['مراجع تطبيق «أيام الصيام» ومصادره','','كتب السنة:',...H.map(([q,s,u])=>line(`${q} ${s}`,u)),'','كتب الفقه وشروح الحديث:',...F.map(([q,s,x])=>line(`${q} ${s}، نقلته فتوى: ${x[1]}`,x[2])),'','الأزهر الشريف:',...by('الأزهر').map(x=>line(x[1],x[2])),'','دار الإفتاء المصرية:',...by('دار').map(x=>line(x[1],x[2])),'','حساب المواعيد: تقويم أم القرى'].join('\n');
+  try{await navigator.clipboard.writeText(t);$('cs').textContent='نُسخت القائمة.'}catch(e){$('cs').textContent='تعذّر النسخ في هذا العرض.'}}};
+
+const draw=()=>{home();year();month();info()};
+const show=n=>{pick=n;vk=at(n).k;year();month();info()};
+const goM=k=>{vk=k;const s=start(k);pick=today>=s&&today<start(k+1)?today:s;if(pick==s)for(let n=s;n<s+len(k);n++)if(all(n).length){pick=n;break}year();month();info()};
+const open=n=>{location.hash='calendar';route();show(n)};
+$('v-home').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)open(+b.dataset.n)});
+$('cal').onclick=e=>{const b=e.target.closest('[data-n]');if(b){pick=+b.dataset.n;month();info();document.querySelector(`#cal [data-n="${pick}"]`).focus({preventScroll:true});if(innerWidth<761)$('info').scrollIntoView({block:'nearest'})}};
+$('map').onclick=e=>{const b=e.target.closest('[data-k]');if(b){goM(+b.dataset.k);scrollTo(0,0)}};
+$('key').innerHTML=[['week','الاثنين والخميس'],['white','الأيام البيض'],['big','أيام فاضلة في السنة'],['fard','رمضان'],['no','لا يُصام']].map(([c,x])=>`<span><i class="d ${c}"></i>${x}</span>`).join('');
+$('yp').onclick=()=>goM(vk-12);$('yn').onclick=()=>goM(vk+12);$('mp').onclick=()=>goM(vk-1);$('mn').onclick=()=>goM(vk+1);$('mt0').onclick=()=>show(today);
+const shift=v=>{const d=pick-start(vk);settle(v);save();pick=start(vk)+Math.min(d,len(vk)-1);draw();cards()};
+$('fm').onclick=()=>shift((S.shift[vk]||0)-1);$('fp').onclick=()=>shift((S.shift[vk]||0)+1);$('fz').onclick=()=>shift(0);
+
+// سجل الصيام: لكل يوم وقت آخر تعديل، موجب إذا صِيم وسالب إذا أُلغي، والأحدث يغلب عند الدمج بين الأجهزة
+let col=null,chain=Promise.resolve(),store={};const yOf=n=>String(new Date(n*D).getUTCFullYear());
+const merge=o=>{let c=0;for(const n in o||{}){const v=+o[n];if(/^\d+$/.test(n)&&Number.isFinite(v)&&Math.abs(v)>Math.abs(L[n]||0)){L[n]=v;c=1}}return c};
+const push=y=>{if(!col)return;chain=chain.then(async()=>{const days={};for(const n in L)if(yOf(n)==y)days[n]=L[n];if(JSON.stringify(days)==JSON.stringify(store[y]))return;await col.doc(y).set({days});store[y]=days}).catch(()=>{})};
+const pushQ=()=>{if(col)chain=chain.then(async()=>{if(Q.t>qt){const v={n:Q.n,t:Q.t};await col.doc('qada').set(v);qt=v.t}}).catch(()=>{})};let qt=0;
+$('qn').onchange=()=>setQ($('qn').value);$('qd').onclick=()=>setQ(Q.n-1);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-log]');if(!b)return;const n=+b.dataset.log,w=b.closest('#info')?'#info':'#now';L[n]=Math.max(Date.now(),Math.abs(L[n]||0)+1)*(fast(n)?-1:1);keep();home();month();info();push(yOf(n));document.querySelector(w+' .log')?.focus()});
+
+// حجم الخط: ثلاث درجات تُحفظ على الجهاز
+const FS=[1,1.15,1.3],font=()=>{S.fs=FS[S.fs]?S.fs:0;document.querySelectorAll('main').forEach(m=>m.style.zoom=FS[S.fs]);$('fz2').textContent='حجم الخط: '+['عادي','كبير','أكبر'][S.fs]};
+$('fz2').onclick=()=>{S.fs=(S.fs+1)%3;save();font()};font();
+$('mine').addEventListener('click',async e=>{if(!e.target.closest('[data-csv]')||!dl)return;const rows=Object.keys(L).filter(fast).map(Number).sort((a,b)=>a-b).map(n=>{const h=at(n);return[W[wd(n)],`${h.d} ${MG[h.m-1]} ${h.y}`,new Date(n*D).toISOString().slice(0,10),names(n)||'تطوع'].map(x=>`"${x}"`).join(',')});
+ try{await dl.save({filename:'sijill-al-siyam.csv',data:'\ufeff'+['اليوم,التاريخ الهجري,التاريخ الميلادي,نوع الصيام',...rows].join('\r\n')});$('ce').textContent='صُدِّر السجل.'}catch(x){$('ce').textContent='لم يُحفظ الملف. أعد المحاولة ووافق على التنزيل.'}});
+
+// التذكيرات: تقويمات جاهزة على الموقع يشترك فيها الهاتف
+const cal=()=>{const u=new URL(`cal/${$('cs').value}-${$('ch').value}.ics`,location.href).href;$('cb').href=u.replace(/^https?:/,'webcal:');$('cf').href=u};
+$('cs').value=S.off.includes('week')?'main':'all';if([...$('ch').options].some(o=>o.value==S.time.slice(0,2)))$('ch').value=S.time.slice(0,2);
+$('cs').onchange=$('ch').onchange=()=>{S.off=$('cs').value=='main'?['week']:[];S.time=$('ch').value+':00';save();cal();types();home();info()};cal();
+// تصدير السجل
+dl={save:async f=>{const file=new File([f.data],f.filename,{type:'text/csv'});if(navigator.canShare?.({files:[file]}))return navigator.share({files:[file]});const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=f.filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}};
+// التثبيت
+const solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone,apple=/iPhone|iPad|iPod/.test(navigator.userAgent);let ask=null;
+if(!solo&&apple){$('inst').hidden=false;$('it').textContent='افتح الصفحة في Safari، ثم اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false;$('it').textContent='يعمل بلا إنترنت، ومن غير متجر.';$('ib').hidden=false});
+$('ib').onclick=()=>{ask?.prompt();ask=null;$('inst').hidden=true};addEventListener('appinstalled',()=>{$('inst').hidden=true});
+if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
+const V=['home','calendar','virtues','reminders','sources'],route=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'home';for(const x of V)$('v-'+x).hidden=x!=v;document.querySelectorAll('#tabs a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+addEventListener('hashchange',route);
+const tick=()=>{const t=now();if(t!=today){const f=pick==today;today=t;if(f){pick=t;vk=at(t).k}draw();cards();types()}};document.addEventListener('visibilitychange',tick);setInterval(tick,60000);
+draw();cards();types();refs();route();
+}
+</script></body></html>
