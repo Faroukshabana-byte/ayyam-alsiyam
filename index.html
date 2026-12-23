@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#edf5f3,#08211f);--ink:light-dark(#0c2b2d,#e9f3ee);--soft:light-dark(#4b6466,#a5bfbb);--field:light-dark(#fff,#103532);--line:light-dark(#bdd5d1,#2a514d);--sea:#07393d;--moon:#fff1c4;--teal:#58c9c1;--coral:#ff8160;--gold:#d9a21b;--ram:#2f6b6e}
+:root{color-scheme:light dark;--bg:light-dark(#edf5f3,#0b2624);--ink:light-dark(#0c2b2d,#e9f3ee);--soft:light-dark(#4b6466,#b4cbc7);--field:light-dark(#fff,#16403c);--line:light-dark(#bdd5d1,#2a514d);--sea:#07393d;--moon:light-dark(#fdeebf,#f3e3b3);--teal:light-dark(#5fc4bb,#5db5ad);--coral:light-dark(#f0835f,#e88a6b);--gold:light-dark(#dba930,#cfa23c);--ram:#2f6b6e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
@@ -60,17 +60,17 @@ body{padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}body
 #day{font:700 clamp(34px,6vw,50px)/1.15 "Reem Kufi",Tahoma,sans-serif;margin:0}
 #moon{width:100%;max-width:270px;margin:auto;display:block}
 #say{font-size:17px;margin-top:4px;font-weight:500}#say:empty{display:none}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 20px;align-items:start}.col{display:grid;gap:14px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 20px;align-items:start}.col{display:grid;gap:18px}
 #v-home>header{border-radius:0 0 26px 26px;padding-bottom:58px!important}#v-home>section{padding-top:0;margin-top:-40px;position:relative}
 #now{text-align:center;box-shadow:0 8px 24px #03191b1f;padding:20px}#now .tag{display:inline-block;background:var(--moon);color:#3a2f08;border-radius:99px;padding:2px 14px;font-size:14px;font-weight:700;margin-bottom:8px}#now .tag.off{background:var(--bg);color:var(--ink)}
-#now h2{font-size:clamp(27px,7vw,38px)}#now .f{font-size:17px;margin:8px auto 0}#now .acts{justify-content:center}#now .acts .btn{flex:1 1 100%;max-width:460px;min-height:54px;justify-content:center;font-size:17px}
+#now h2{font-size:clamp(27px,7vw,38px)}#now .f{font-size:18px;margin:8px auto 0}#now .acts{justify-content:center}#now .acts .btn{flex:1 1 100%;max-width:460px;min-height:54px;justify-content:center;font-size:17px}
 .card:has(>.wk){container-type:inline-size}.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:14px 0 8px}.wk button{border:0;padding:0;display:grid;justify-items:center;gap:5px;font-size:min(13px,4cqw);line-height:1.4;color:var(--soft)}
 .wk b{width:min(38px,92%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:min(17px,5.4cqw);color:var(--ink);background:var(--bg)}.wk b.big{background:var(--gold);color:#241800}.wk b.white{background:#fff1c4;color:#2c2404;box-shadow:inset 0 0 0 1.5px light-dark(#b99a4c,#fff1c4)}.wk b.week{background:var(--teal);color:#032a28}.wk b.fard{background:var(--ram);color:#fff}.wk b.no{background:none;box-shadow:inset 0 0 0 2px light-dark(#c23b3b,#ff9d9d)}
 .wk button:first-child{color:var(--ink);font-weight:700}.wk button:first-child b{outline:2.5px solid var(--coral);outline-offset:2px}
-#next button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 2px;text-align:start;line-height:1.5}#next button:last-child{padding-bottom:0}
-#next b{font-size:16px}#next small{font-size:14px;color:var(--soft);grid-column:2}#next em{font-style:normal;font-size:14px}
+#next button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:13px 2px;text-align:start;line-height:1.5}#next button:last-child{padding-bottom:0}
+#next b{font-size:17px}#next small{font-size:15px;color:var(--soft);grid-column:2}#next em{font-style:normal;font-size:15px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tiles button{border:0;background:var(--field);border-radius:18px;padding:16px;text-align:start;display:grid;gap:2px;align-content:start;min-height:112px;line-height:1.45}
-.tiles svg{width:26px;height:26px;fill:none;stroke:light-dark(#0b6b68,#58c9c1);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}.tiles b{font-size:16px}.tiles small{font-size:13px;color:var(--soft)}
+.tiles svg{width:26px;height:26px;fill:none;stroke:light-dark(#0b6b68,#58c9c1);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}.tiles b{font-size:17px}.tiles small{font-size:14px;color:var(--soft)}
 #mine b{font:700 34px/1.3 "Reem Kufi",Tahoma,sans-serif;display:block}#mine small{display:block;font-size:14px;margin-top:8px}#mine .bars{margin-top:16px}#day small{font-size:.5em;font-weight:600;color:#cfe3de;white-space:nowrap}
 .bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 10px;align-items:center;font-size:14px;margin:4px 0 14px}.bars i{height:12px;background:var(--teal);border-radius:3px}.bars em{font-style:normal}
 #qada .acts{align-items:end}#qada label{font-size:14px}#qada a{color:inherit}#qn{display:block;width:8.5em;font-size:16px;background:var(--bg)}
