@@ -221,6 +221,39 @@ const ASK=[
  ['ما حكم الصيام في رجب؟','يُستحب عند جمهور الفقهاء، بشرط ألا يعتقد الصائم فيه فضلًا خاصًّا لم يرد به الشرع. وكره الحنابلة إفراد رجب كله بالصوم. وأفتت دار الإفتاء باستحباب صيام يوم 27 منه.',[],['zRajab','rajab','r27']],
  ['أفطرتُ في صيام التطوع، فهل عليَّ قضاء؟','ينبغي إتمام صوم التطوع لمن بدأه، ويُباح الفطر لعذر باتفاق. ومن أفطر بغير عذر استُحب له قضاء اليوم، خروجًا من خلاف من أوجبه.',[],['breakF']],
  ['عجزتُ عن الصيام لمرض، فهل عليَّ شيء؟','لا شيء عليك، لأن صيام التطوع غير واجب.',[],['sick']]];
+
+// حديث اليوم: [العنوان، [النص، المصدر، الرابط]]، ثلاثون حديثًا يظهر منها حديث كل يوم
+const X=(t,q,s,u)=>[t,[q,s,SN(u)]],HAD=[
+ X('أجر الصائم','«قَالَ اللهُ: كُلُّ عَمَلِ ابْنِ آدَمَ لَهُ إِلَّا الصَّوْمَ، فَإِنَّهُ لِي وَأَنَا أَجْزِي بِهِ»','صحيح البخاري (5927)','bukhari:5927'),
+ ['الاثنين والخميس',T.week.h[0]],
+ X('بركة السحور','«تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً»','صحيح البخاري (1923)','bukhari:1923'),
+ ['باب الريان',GEN[0]],
+ X('فرحتا الصائم','«لِلصَّائِمِ فَرْحَتَانِ: فَرْحَةٌ عِنْدَ فِطْرِهِ، وَفَرْحَةٌ عِنْدَ لِقَاءِ رَبِّهِ»','سنن النسائي (2215)، ومعناه في الصحيحين','nasai:2215'),
+ ['ثلاثة أيام من كل شهر',T.white.h[0]],
+ X('حفظ اللسان في الصيام','«مَنْ لَمْ يَدَعْ قَوْلَ الزُّورِ وَالعَمَلَ بِهِ فَلَيْسَ لِلهِ حَاجَةٌ فِي أَنْ يَدَعَ طَعَامَهُ وَشَرَابَهُ»','صحيح البخاري (1903)','bukhari:1903'),
+ ['يوم عرفة',T.arafa.h[0]],
+ X('النية','«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»','صحيح البخاري (1)','bukhari:1'),
+ ['صيام داود عليه السلام',DAW.h[0]],
+ X('تعجيل الفطر','«لَا يَزَالُ النَّاسُ بِخَيْرٍ مَا عَجَّلُوا الفِطْرَ»','صحيح البخاري (1957)','bukhari:1957'),
+ ['المحرم',[T.many.h[1][0],'صحيح مسلم (1163)',T.many.h[1][2]]],
+ X('تفطير الصائم','«مَنْ فَطَّرَ صَائِمًا كَانَ لَهُ مِثْلُ أَجْرِهِ، غَيْرَ أَنَّهُ لَا يَنْقُصُ مِنْ أَجْرِ الصَّائِمِ شَيْئًا»','جامع الترمذي (807)، وقال الترمذي: حديث حسن صحيح','tirmidhi:807'),
+ ['الصوم في سبيل الله',GEN[1]],
+ X('المداومة على العمل','«وَأَنَّ أَحَبَّ الأَعْمَالِ أَدْوَمُهَا إِلَى اللهِ، وَإِنْ قَلَّ»','صحيح البخاري (6464)','bukhari:6464'),
+ ['عاشوراء',T.ashura.h[0]],
+ X('من أكل أو شرب ناسيًا','«إِذَا نَسِيَ فَأَكَلَ وَشَرِبَ فَلْيُتِمَّ صَوْمَهُ، فَإِنَّمَا أَطْعَمَهُ اللهُ وَسَقَاهُ»','صحيح البخاري (1933)','bukhari:1933'),
+ ['ستة أيام من شوال',T.six.h[0]],
+ X('وصية النبي ﷺ','قال أبو هريرة رضي الله عنه: «أَوْصَانِي خَلِيلِي ﷺ بِثَلَاثٍ: صِيَامِ ثَلَاثَةِ أَيَّامٍ مِنْ كُلِّ شَهْرٍ، وَرَكْعَتَيِ الضُّحَى، وَأَنْ أُوتِرَ قَبْلَ أَنْ أَنَامَ»','صحيح البخاري (1981)','bukhari:1981'),
+ ['العمل الصالح في أيام العشر',T.ten.h[0]],
+ X('التقرب بالنوافل','«وَمَا يَزَالُ عَبْدِي يَتَقَرَّبُ إِلَيَّ بِالنَّوَافِلِ حَتَّى أُحِبَّهُ»، وهو حديث قدسي','صحيح البخاري (6502)','bukhari:6502'),
+ ['شهر شعبان',[T.many.h[0][0],T.many.h[0][1].replace('في شعبان: ',''),T.many.h[0][2]]],
+ X('أدب الصائم','«إِذَا أَصْبَحَ أَحَدُكُمْ يَوْمًا صَائِمًا فَلَا يَرْفُثْ وَلَا يَجْهَلْ، فَإِنِ امْرُؤٌ شَاتَمَهُ أَوْ قَاتَلَهُ فَلْيَقُلْ: إِنِّي صَائِمٌ، إِنِّي صَائِمٌ»','صحيح مسلم (1151)','muslim:1151a'),
+ ['صوم يوم الاثنين',T.week.h[1]],
+ X('فضل السحور','«فَصْلُ مَا بَيْنَ صِيَامِنَا وَصِيَامِ أَهْلِ الكِتَابِ أَكْلَةُ السَّحَرِ»','صحيح مسلم (1096)','muslim:1096a'),
+ ['الأيام البيض',T.white.h[1]],
+ X('الصوم لا مثل له','«عَلَيْكَ بِالصَّوْمِ فَإِنَّهُ لَا مِثْلَ لَهُ»','سنن النسائي (2220)، وإسناده صحيح','nasai:2220'),
+ X('وقت الإفطار','«إِذَا أَقْبَلَ اللَّيْلُ مِنْ هَا هُنَا، وَأَدْبَرَ النَّهَارُ مِنْ هَا هُنَا، وَغَرَبَتِ الشَّمْسُ، فَقَدْ أَفْطَرَ الصَّائِمُ»','صحيح البخاري (1954)','bukhari:1954'),
+ ['تاسوعاء',T.ashura.h[2]],
+ X('إذا دُعي الصائم إلى طعام','«إِذَا دُعِيَ أَحَدُكُمْ إِلَى طَعَامٍ وَهُوَ صَائِمٌ فَلْيَقُلْ: إِنِّي صَائِمٌ»','صحيح مسلم (1150)','muslim:1150')];
 const K=Object.keys(T);
 let S={off:[],time:'20:00',years:'5',shift:{},fs:0},L={},Q={n:0,t:0},dl=null;
 try{S={...S,...JSON.parse(localStorage.getItem('siyam')||'{}')};L=JSON.parse(localStorage.getItem('siyam-log')||'{}');Q={...Q,...JSON.parse(localStorage.getItem('siyam-qada')||'{}')}}catch(e){}
@@ -248,11 +281,14 @@ const hij=h=>`${A(h.d)} ${MG[h.m-1]}`,fast=n=>(L[n]||0)>0;
 const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const fat=l=>`<div class="src"><h4>المصادر</h4>${l.map(k=>`<cite>${R[k][0]}: ${link(R[k][2],N(R[k][1]))}</cite>`).join('')}</div>`;
 const quote=h=>h.map(([q,s,u])=>`<blockquote>${q}</blockquote><cite>${link(u,N(s))}</cite>`).join('');
-const share=(n,h=at(n))=>{const c=T[all(n,h)[0]],q=c.h[0];return`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${n==today?'صيام اليوم':'تذكير بالصيام'}: ${names(n)}
+// حديث مختلف كل يوم، وليومي عرفة وعاشوراء حديثهما
+const hadK=n=>{const h=at(n);return h.m==12&&h.d==9?'يوم عرفة':h.m==1&&h.d==10?'عاشوراء':''},hadOf=n=>{const L=HAD.length,k=hadK(n),i=((n%L)+L)%L,x=HAD[i];return k?HAD.find(y=>y[0]==k):x[0]==hadK(n-1)||x[0]==hadK(n+1)?HAD[(i+L/2)%L]:x};
+const waB=x=>`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(x)}">مشاركة عبر واتساب</a>`;
+const share=(n,h=at(n))=>{const c=T[all(n,h)[0]],q=c.h[0];return waB(`${n==today?'صيام اليوم':'تذكير بالصيام'}: ${names(n)}
 ${W[wd(n)]} ${hij(h)}، ${G(n)}
 
 ${q[0]}
-${N(q[1])}`)}">مشاركة عبر واتساب</a>`};
+${N(q[1])}`)};
 const logBtn=n=>`<button class="log" data-log="${n}" aria-pressed="${fast(n)}">${fast(n)?'سُجِّل صيامه':n==today?'صمتُ اليوم':'صمتُ هذا اليوم'}</button>`;
 
 let today=now(),pick=today,vk=at(today).k;
@@ -274,7 +310,7 @@ const home=()=>{const h=at(today),s=status(h.m,h.d),r=all(today,h);$('day').inne
  $('next').innerHTML=[...N4,...sn].map(n=>{const x=at(n);return`<button data-n="${n}"><i class="d ${cls(n,x)}"></i><b>${names(n)}</b><em>${away(n-today)}</em><small>${W[wd(n)]} ${hij(x)}، ${G(n,{day:'numeric',month:'long'})}</small></button>`}).join('');
  const f=!s&&r.length?today:N4[0],fh=at(f),t=all(f,fh)[0],c=T[t];
  $('now').innerHTML=`<span class="tag${f==today?'':' off'}">${f==today?'صيام اليوم':'أقرب صيام: '+away(f-today)}</span><h2>${names(f)}</h2><p class="f">${c.f}</p><div class="acts">${f==today?logBtn(f):remind(f)}</div>`;
- $('hadith').innerHTML=`<p><b>${names(f)}</b></p>${quote(c.h.slice(0,1))}<div class="acts">${share(f)}</div>`;$('hs').textContent=N(c.h[0][1]).split('،')[0];$('hs').previousElementSibling.textContent=f==today?'حديث اليوم':'حديث الصيام القادم';$('ds').textContent='بنصه ومصدره';
+ const D=hadOf(today);$('hadith').innerHTML=`<p><b>${D[0]}</b></p>${quote([D[1]])}<div class="acts">${waB(`حديث اليوم: ${D[0]}\n\n${D[1][0]}\n${N(D[1][1])}`)}</div><p class="soft" style="margin-top:16px;font-size:15px">يظهر هنا كل يوم حديث آخر.</p>`;$('hs').textContent=D[0];$('ds').textContent='بنصه ومصدره';
  const w7=[0,1,2,3,4,5,6].map(i=>cls(today+i)),fd=w7.includes('fard'),no=w7.includes('no'),vol=w7.some(x=>x&&x!='fard'&&x!='no');$('wt').textContent=[vol?'الدائرة الملوَّنة يوم يُستحب صيامه':'',fd?(vol?'وأيام رمضان صيامها فرض':'أيام رمضان، وصيامها فرض'):'',no?'والدائرة ذات الإطار الأحمر يوم لا يُصام':''].filter(Boolean).join('، ')+'.';{const a=at(today),z=at(today+6);$('wm').innerHTML=`<b>${a.k==z.k?M[a.m-1]:M[a.m-1]+(a.y==z.y?'':' '+A(a.y))+' – '+M[z.m-1]} ${A(z.y)} هـ</b><span>التاريخ الهجري، وتحته الميلادي</span>`}
  $('wkd').innerHTML=[0,1,2,3,4,5,6].map(i=>{const n=today+i,x=at(n);return`<button data-n="${n}" aria-label="${W[wd(n)]} ${hij(x)}${all(n,x).length?'، '+names(n):''}">${i?W[wd(n)].replace('ال',''):'اليوم'}<b class="${cls(n,x)}">${A(x.d)}</b><small>${G(n,{day:'numeric'})}/${G(n,{month:'numeric'})}</small></button>`}).join('');
  const m0=start(h.k),mc=Object.keys(L).filter(n=>fast(n)&&+n>=m0&&+n<m0+len(h.k)).length,y0=start(h.y*12),yc=Object.keys(L).filter(n=>fast(n)&&+n>=y0&&+n<start(h.y*12+12)).length;
@@ -311,7 +347,7 @@ const cards=()=>{$('why').innerHTML=[...K,'daw'].map(t=>{const c=T[t]||DAW;let n
  const qa=a=>a.map(([q,b,h,l])=>`<details><summary><h3>${N(q)}</h3></summary><div class="body"><p>${N(b)}</p>${h.length?`<div>${quote(h)}</div>`:''}${fat(l)}</div></details>`).join('');$('ban').innerHTML=qa(BAN);$('ask').innerHTML=qa(ASK);
 };
 // شاشة المصادر: تُبنى من البيانات نفسها، فلا يغيب عنها مصدر مستعمل في التطبيق
-const refs=()=>{const seen={},H=[...K.flatMap(t=>T[t].h),...DAW.h,...GEN,...DUA,...BAN.flatMap(x=>x[2])].filter(x=>!seen[x[0]]&&(seen[x[0]]=1)).map(([q,s,u])=>[q,s.replace(/^في (شعبان|المحرم): /,''),u]);
+const refs=()=>{const seen={},H=[...K.flatMap(t=>T[t].h),...DAW.h,...GEN,...DUA,...BAN.flatMap(x=>x[2]),...HAD.map(x=>x[1])].filter(x=>!seen[x[0]]&&(seen[x[0]]=1)).map(([q,s,u])=>[q,s.replace(/^في (شعبان|المحرم): /,''),u]);
  const books=['صحيح البخاري','صحيح مسلم','سنن أبي داود','جامع الترمذي','سنن النسائي'],au=['الإمام البخاري','الإمام مسلم','الإمام أبي داود السجستاني','الإمام الترمذي','الإمام النسائي'];H.sort((a,b)=>books.findIndex(x=>a[1].startsWith(x))-books.findIndex(x=>b[1].startsWith(x)));
  const Fq={arafa:'arafaF',ten:'niyyat',ashura:'ashura',six:'sixT',hurum:'hurumF'},F=K.filter(t=>T[t].q).map(t=>[T[t].q[0],T[t].q[1],R[Fq[t]]]).concat([[...DAW.q,R.dawud]]),by=o=>Object.values(R).filter(x=>x[0].startsWith(o));
  const box=(h,d,l)=>`<section><h3>${h}</h3><p class="soft">${d}</p><ol>${l.join('')}</ol></section>`,pg=x=>`<li>${link(x[2],N(x[1]))}</li>`;
