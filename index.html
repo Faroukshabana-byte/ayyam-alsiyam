@@ -148,9 +148,10 @@ summary{cursor:pointer;min-height:44px;padding-block:9px}
 </style>
 <section class="band rem"><div class="in"><h2>التذكير بالصيام</h2><p class="soft">يصلك التنبيه في الليلة السابقة لكل يوم صيام، من تقويم هاتفك، ولو كان التطبيق مغلقًا.</p>
 <form id="rf"><ol><li class="card"><div class="pair" style="grid-template-columns:minmax(0,1fr)"><label>الأيام<select id="cd"><option value="all">كل أيام الصيام</option><option value="main">من غير الاثنين والخميس</option></select></label><label>وقت التذكير<select id="ch"><option value="18">٦ مساءً</option><option value="19">٧ مساءً</option><option value="20" selected>٨ مساءً</option><option value="21">٩ مساءً</option><option value="22">١٠ مساءً</option></select></label></div>
+<p id="h1" style="margin:16px 0;padding:12px 14px;border-radius:12px;background:var(--moon);color:#0c2b2d"><b>مهم على الآيفون:</b> بعد الضغط على الزر ستظهر نافذة الاشتراك. أوقف فيها خيار «إزالة التنبيهات» (Remove Alarms)، ثم اضغط «اشتراك» (Subscribe). وإذا بقي الخيار مفعَّلًا فلن يصلك أي تذكير.</p>
 <a class="btn go" id="cb" style="width:100%;min-height:54px;justify-content:center;font-size:18px">إضافة التذكيرات إلى التقويم</a>
-<p id="h1" style="margin-top:14px">ثم اضغط «اشتراك» (Subscribe). وإذا ظهر خيار «إزالة التنبيهات» (Remove Alarms) فاتركه متوقفًا، وإلا فلن يصلك تذكير.</p><p id="h2" style="margin-top:14px">افتح الملف بعد تنزيله بتطبيق التقويم، ثم وافق على إضافة المواعيد.</p></li>
-<li class="card more" style="padding-block:4px"><details style="border:0"><summary>كيف أغيّر الوقت أو الأيام؟<em></em></summary><div><p>احذف تقويم «أيام الصيام» من إعدادات التقويم في هاتفك، ثم أضفه من هنا بعد التغيير.</p></div></details><details><summary>إلى متى تستمر التذكيرات؟<em></em></summary><div><p>المواعيد محسوبة حتى نهاية سنة ٢٠٣١.</p></div></details></li></ol></form></div></section>
+<p id="h2" style="margin-top:14px">افتح الملف بعد تنزيله بتطبيق التقويم، ثم وافق على إضافة المواعيد.</p></li>
+<li class="card more" style="padding-block:4px"><details style="border:0" id="h3"><summary>أضفتُ التذكيرات ولم يصلني تنبيه<em></em></summary><div><p>افتح الإعدادات (Settings)، ثم التطبيقات (Apps)، ثم التقويم (Calendar)، ثم حسابات التقويم (Calendar Accounts)، ثم التقويمات المشترك بها (Subscribed Calendars)، ثم «أيام الصيام»، وأوقف خيار «إزالة التنبيهات» (Remove Alarms).</p><p>وتأكد أيضًا من تفعيل إشعارات تطبيق التقويم في الإعدادات.</p></div></details><details><summary>كيف أغيّر الوقت أو الأيام؟<em></em></summary><div><p>احذف تقويم «أيام الصيام» من إعدادات التقويم في هاتفك، ثم أضفه من هنا بعد التغيير.</p></div></details><details><summary>إلى متى تستمر التذكيرات؟<em></em></summary><div><p>المواعيد محسوبة حتى نهاية سنة ٢٠٣١.</p></div></details></li></ol></form></div></section>
 </main>
 
 <main id="v-sources" hidden>
@@ -351,7 +352,7 @@ $('mine').addEventListener('click',async e=>{if(!e.target.closest('[data-csv]')|
  try{await dl.save({filename:'sijill-al-siyam.csv',data:'\ufeff'+['اليوم,التاريخ الهجري,التاريخ الميلادي,نوع الصيام',...rows].join('\r\n')});$('ce').textContent='صُدِّر السجل.'}catch(x){$('ce').textContent='لم يُحفظ الملف. أعد المحاولة ووافق على التنزيل.'}});
 
 // التذكيرات: تقويمات جاهزة على الموقع يشترك فيها الهاتف
-const droid=/Android/.test(navigator.userAgent),cal=()=>{const u=new URL(`cal/${$('cd').value}-${$('ch').value}.ics`,location.href).href;if(droid){$('cb').href=u;$('cb').download='ayyam-al-siyam.ics'}else $('cb').href=u.replace(/^https?:/,'webcal:');$('h1').hidden=droid;$('h2').hidden=!droid};
+const droid=/Android/.test(navigator.userAgent),cal=()=>{const u=new URL(`cal/${$('cd').value}-${$('ch').value}.ics`,location.href).href;if(droid){$('cb').href=u;$('cb').download='ayyam-al-siyam.ics'}else $('cb').href=u.replace(/^https?:/,'webcal:');$('h1').hidden=$('h3').hidden=droid;$('h2').hidden=!droid};
 $('cd').value=S.off.includes('week')?'main':'all';if([...$('ch').options].some(o=>o.value==S.time.slice(0,2)))$('ch').value=S.time.slice(0,2);
 $('cd').onchange=$('ch').onchange=()=>{S.off=$('cd').value=='main'?['week']:[];S.time=$('ch').value+':00';save();cal();types();home();info()};cal();
 // تصدير السجل
